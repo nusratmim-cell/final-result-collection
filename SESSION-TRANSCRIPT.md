@@ -115,3 +115,20 @@ This is a faithful record of the working session: what you asked (quoted / parap
 - `index.html` — the clickable PRD (open in a browser).
 - `screens/` — the real Figma frames used on the board.
 - Live: https://claude.ai/artifact/1UT5KzJVZxkPzCNnSvwmgG
+
+---
+
+## 10. Rebuilt in the next-course-offer format (10 Dec 2026)
+**You:** "pull all the conversation we had. please make the prd like this: https://next-course-offer.vercel.app/ ... i am getting so many feedbacks about my task."
+**Me:** Decoded the reference — a single self-contained HTML **pan/zoom wireframe board** engine (two tabs: **App wireframe** + **OpsPatch wireframe**; phone screenshots with blue number markers, yellow notes, arrows from tapped buttons, a Contents sidebar, a "source of truth" header and a decision log). The reference already covers SC-3941's **next-course offer + course-mapping** half.
+
+Rebuilt `index.html` on that exact engine (confirmed shape with you: **one combined site, full journey**):
+- **App wireframe** now opens with the result-collection half, authored in the engine's own `note()/fblock()/flane()/appScr()` helpers using the real Figma frames:
+  - **G · The result prompt** (home bottom sheet) → **H · The form** (rank always; name/class/school/gender only if missing; photo optional → avatar by gender) → **J · Celebrate the top 3** (trophy + confetti; prize/address/upload removed) → **K · The certificate** (build → share/download) → **L · Do it later** (pick result date → reminder → re-prompt).
+  - Then the carried-over **A–F** next-course lanes (card, group, bKash/Nagad payment, 360 px).
+- **OpsPatch wireframe**: the course-mapping panel, carried over.
+- Reframed the title, header, overview ("About this feature") and decision log to the whole SC-3941 feature; open questions merged (collecting classes, show-period dates, West Bengal, celebration detail, metric, CleverTap).
+- Old Tailwind PRD saved as `index-prev-tailwind.html`. New file is self-contained (screens embedded).
+- Published to the same artifact: https://claude.ai/artifact/1UT5KzJVZxkPzCNnSvwmgG
+
+**Still to confirm from you:** marker/arrow positions on the 7 new result screens are my best estimates — easy to nudge; and the open questions above.

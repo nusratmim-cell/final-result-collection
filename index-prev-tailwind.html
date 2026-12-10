@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shikho SC-3941 — Year-End Result Collection, Celebration & Next Course (Interactive PRD)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for English & Bengali Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
+            bn: ['Hind Siliguri', 'Noto Sans Bengali', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            shikho: {
+              indigo: '#16205F',
+              blue: '#2E3B9E',
+              magenta: '#E2008D',
+              gold: '#F59E0B',
+              emerald: '#059669',
+              bg: '#F4F6FA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #F4F6FA;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bn { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; }
+    /* Custom thin scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Phone Shell & Inner Scroll */
+    .phone-frame {
+      width: 380px;
+      height: 780px;
+      border-radius: 44px;
+      background: #0F172A;
+      padding: 11px;
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      background: #FFFFFF;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Pan/Zoom Board Grid */
+    .board-grid {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+        linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+      background-size: 24px 24px;
+      cursor: grab;
+      touch-action: none;
+    }
+    .board-grid.dragging { cursor: grabbing; }
+
+    /* Subtle animations */
+    @keyframes floatPop {
+      0% { transform: scale(0.94) translateY(8px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .anim-pop { animation: floatPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(207, 39, 141, 0.45); }
+      50% { box-shadow: 0 0 28px rgba(79, 93, 255, 0.7); }
+    }
+    .cert-plaque-glow { animation: pulseGlow 2.6s infinite ease-in-out; }
+
+    @keyframes progressFill {
+      0% { width: 8%; }
+      100% { width: 100%; }
+    }
+    .progress-bar-anim { animation: progressFill 1.35s linear forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY EXECUTIVE HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1540px] mx-auto px-4 sm:px-6 pt-3 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- Brand + Title -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Shikho Logo -->
+          <img src="shikho-logo.svg" alt="Shikho" class="h-9 w-auto shrink-0" />
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                Year-End Result Collection, Celebration &amp; Next Course
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                SC-3941 (Revision)
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-500 font-medium">
+              <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Android SuperApp
+              </span>
+              <span>·</span>
+              <span>09 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 5 Primary Workspace Navigation Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar -mb-px" id="workspaceTabs">
+        <button data-tab="prototype" class="ws-tab active shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#2E3B9E] text-[#16205F] bg-indigo-50/60 rounded-t-lg transition">
+          📱 Clickable Prototype &amp; Corner Cases
+        </button>
+        <button data-tab="board" class="ws-tab shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-t-lg transition">
+          🗺️ Pan/Zoom Flow Board (All Lanes)
+        </button>
+        <button data-tab="matrix" class="ws-tab shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-t-lg transition">
+          🛡️ Corner Cases Matrix (32 Cases)
+        </button>
+        <button data-tab="mapping" class="ws-tab shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-t-lg transition">
+          🎯 Course Mapping &amp; CMS Data
+        </button>
+        <button data-tab="spec" class="ws-tab shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-t-lg transition">
+          📐 Product Spec, Data &amp; Events
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE CONTAINER ==================== -->
+  <main class="flex-1 max-w-[1540px] w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: CLICKABLE PROTOTYPE & SYNCHRONIZED CORNER CASES              -->
+    <!-- =================================================================== -->
+    <section id="tab-prototype" class="ws-panel">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT COLUMN: PRESETS, STUDENT SIMULATOR & LIVE EVENT STREAM -->
+        <aside class="xl:col-span-3 space-y-4">
+          <!-- 1. Journey Presets -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. One-Click Journey Presets</h2>
+              <span class="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Interactive</span>
+            </div>
+            <div class="space-y-1.5" id="presetButtons">
+              <button onclick="applyPreset('topper')" id="preset-topper" class="w-full text-left px-3 py-2 rounded-xl border text-xs transition flex items-start gap-2.5 border-indigo-500 bg-indigo-50/70">
+                <span class="text-base leading-none mt-0.5">🏆</span>
+                <div>
+                  <div class="font-bold text-slate-900">Result Celebration</div>
+                  <div class="text-[11px] text-slate-500">যেকোনো র‍্যাঙ্ক → পার্সোনালাইজড সেলিব্রেশন → Cert → Next Course</div>
+                </div>
+              </button>
+              <button onclick="applyPreset('regular')" id="preset-regular" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-xs transition flex items-start gap-2.5 bg-white">
+                <span class="text-base leading-none mt-0.5">📄</span>
+                <div>
+                  <div class="font-bold text-slate-900">Celebration · Rank 5</div>
+                  <div class="text-[11px] text-slate-500">Rank 5 → the SAME celebration → Cert → Next Course</div>
+                </div>
+              </button>
+              <button onclick="applyPreset('enrolled')" id="preset-enrolled" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-xs transition flex items-start gap-2.5 bg-white">
+                <span class="text-base leading-none mt-0.5">💙</span>
+                <div>
+                  <div class="font-bold text-slate-900">Already Enrolled</div>
+                  <div class="text-[11px] text-slate-500">Owns next course → Rank 2 → Silver Trophy → Cert → S7</div>
+                </div>
+              </button>
+              <button onclick="applyPreset('later')" id="preset-later" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-xs transition flex items-start gap-2.5 bg-white">
+                <span class="text-base leading-none mt-0.5">📅</span>
+                <div>
+                  <div class="font-bold text-slate-900 bn">"পরে করবো" Reminder</div>
+                  <div class="text-[11px] text-slate-500">Home → Date Picker → Waiting Modal → Home Waiting Banner</div>
+                </div>
+              </button>
+              <button onclick="applyPreset('fast')" id="preset-fast" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-xs transition flex items-start gap-2.5 bg-white">
+                <span class="text-base leading-none mt-0.5">⚡</span>
+                <div>
+                  <div class="font-bold text-slate-900">1-Field Fast Path</div>
+                  <div class="text-[11px] text-slate-500">Complete profile → Only asks Rank on S2 → Cert → S6</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Live Student State Simulator -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Live Student State Simulator</h2>
+              <button onclick="resetCornerCase()" class="text-[11px] font-semibold text-slate-500 hover:text-indigo-600 underline">Reset</button>
+            </div>
+
+            <!-- Profile Completeness -->
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Profile Completeness (Controls S2 Fields)</label>
+              <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-semibold">
+                <button onclick="setProfileMode('all_missing')" id="pm-all_missing" class="py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition">All Missing</button>
+                <button onclick="setProfileMode('partial')" id="pm-partial" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Partial</button>
+                <button onclick="setProfileMode('complete')" id="pm-complete" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Complete</button>
+              </div>
+            </div>
+
+            <!-- Current Class & Stream -->
+            <div>
+              <label for="segmentSelect" class="block text-[11px] font-bold text-slate-700 mb-1">Current Student Class &amp; Stream</label>
+              <select id="segmentSelect" onchange="changeSegment(this.value)" class="w-full text-xs font-semibold bn bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-800 focus:outline-none focus:border-indigo-500">
+              </select>
+            </div>
+
+            <!-- Photo Upload State -->
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Certificate Photo State</label>
+              <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-semibold">
+                <button onclick="setPhotoState(true)" id="ph-yes" class="py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition">📷 Uploaded Photo</button>
+                <button onclick="setPhotoState(false)" id="ph-no" class="py-1.5 rounded-lg text-slate-600 transition">👤 Gender Avatar</button>
+              </div>
+            </div>
+
+            <!-- Next-Course Enrollment -->
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Mapped Next-Course Ownership</label>
+              <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-semibold">
+                <button onclick="setEnrollment(false)" id="en-no" class="py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition">Not Enrolled (→ S6)</button>
+                <button onclick="setEnrollment(true)" id="en-yes" class="py-1.5 rounded-lg text-slate-600 transition">Enrolled (→ S7)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Live CleverTap Event Stream Mini-Console -->
+          <div class="bg-slate-900 rounded-2xl border border-slate-800 p-3.5 shadow-sm text-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-300">CleverTap Event Console</h3>
+              </div>
+              <button onclick="clearEvents()" class="text-[10px] text-slate-400 hover:text-white">Clear</button>
+            </div>
+            <div id="eventConsole" class="space-y-1.5 max-h-48 overflow-y-auto font-mono text-[10.5px] pr-1">
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER COLUMN: STEPPER BAR + CLICKABLE ANDROID PHONE -->
+        <div class="xl:col-span-5 flex flex-col items-center">
+          <!-- Screen Stepper Pill Bar -->
+          <div class="w-full bg-white border border-slate-200 rounded-2xl p-2 mb-3 shadow-sm">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="screenStepper">
+            </div>
+          </div>
+
+          <!-- Active Corner Case Indicator Banner (above phone when testing edge case) -->
+          <div id="activeCCBanner" class="hidden w-full max-w-[380px] mb-2.5 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-amber-700">⚡ Corner Case Live:</span>
+              <span id="activeCCText" class="font-semibold"></span>
+            </div>
+            <button onclick="resetCornerCase()" class="ml-2 px-2 py-0.5 rounded-md bg-amber-200/70 hover:bg-amber-300 text-amber-950 font-bold text-[11px] shrink-0">
+              Reset ✕
+            </button>
+          </div>
+
+          <!-- Realistic 380x780 Android Phone Frame -->
+          <div class="phone-frame">
+            <div class="phone-screen" id="phoneScreenRoot">
+              <!-- Android Status Bar -->
+              <div id="phoneStatusBar" class="h-8 px-5 flex items-center justify-between text-[11px] font-bold select-none shrink-0 z-20 bg-white text-slate-900">
+                <span>9:41</span>
+                <!-- Camera Punch Hole -->
+                <div class="w-3 h-3 rounded-full bg-slate-900"></div>
+                <div class="flex items-center gap-1.5">
+                  <!-- Signal -->
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="10" width="2.2" height="4" rx="0.6"/><rect x="4.5" y="7.5" width="2.2" height="6.5" rx="0.6"/><rect x="8" y="5" width="2.2" height="9" rx="0.6"/><rect x="11.5" y="2" width="2.2" height="12" rx="0.6"/></svg>
+                  <!-- Wifi -->
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.2a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zm-3.2-3.4a4.8 4.8 0 016.4 0l1.1-1.2a6.4 6.4 0 00-8.6 0l1.1 1.2zm-2.4-2.5a8.2 8.2 0 0111.2 0l1.1-1.2a9.8 9.8 0 00-13.4 0l1.1 1.2z"/></svg>
+                  <!-- Battery -->
+                  <div class="w-5 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center"><div class="w-full h-full bg-current rounded-[1px]"></div></div>
+                </div>
+              </div>
+
+              <!-- Confetti Canvas Overlay -->
+              <canvas id="confettiCanvas" class="pointer-events-none absolute inset-0 z-30 w-full h-full"></canvas>
+
+              <!-- Dynamic Phone Viewport Content -->
+              <div id="phoneViewport" class="flex-1 relative overflow-hidden flex flex-col"></div>
+
+              <!-- In-Phone Toast Notification -->
+              <div id="phoneToast" class="pointer-events-none opacity-0 transition-all duration-200 absolute bottom-16 left-4 right-4 z-50 bg-slate-900/95 text-white text-xs font-medium bn px-3.5 py-2.5 rounded-xl shadow-xl flex items-center gap-2">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span id="phoneToastMsg"></span>
+              </div>
+
+              <!-- In-Phone Android Share Sheet Drawer -->
+              <div id="shareDrawerOverlay" onclick="closeShareDrawer()" class="hidden absolute inset-0 z-40 bg-slate-900/50 backdrop-blur-[1px] flex flex-col justify-end">
+                <div onclick="event.stopPropagation()" class="bg-white rounded-t-3xl p-4 pb-6 shadow-2xl anim-pop">
+                  <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+                  <div class="text-sm font-bold text-slate-900 bn text-center mb-1">সার্টিফিকেট শেয়ার করো</div>
+                  <div class="text-[11px] text-slate-500 bn text-center mb-4">তোমার সাফল্যের খবর বন্ধু ও পরিবারের সাথে শেয়ার করো!</div>
+                  <div class="grid grid-cols-4 gap-2 text-center mb-4">
+                    <button onclick="triggerShareChannel('whatsapp')" class="p-2 rounded-xl hover:bg-slate-50 flex flex-col items-center gap-1.5">
+                      <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg font-bold shadow-sm">WA</div>
+                      <span class="text-[10.5px] font-semibold text-slate-700">WhatsApp</span>
+                    </button>
+                    <button onclick="triggerShareChannel('facebook_story')" class="p-2 rounded-xl hover:bg-slate-50 flex flex-col items-center gap-1.5">
+                      <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg font-bold shadow-sm">f</div>
+                      <span class="text-[10.5px] font-semibold text-slate-700">FB Story</span>
+                    </button>
+                    <button onclick="triggerShareChannel('messenger')" class="p-2 rounded-xl hover:bg-slate-50 flex flex-col items-center gap-1.5">
+                      <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-500 to-pink-500 text-white flex items-center justify-center text-lg font-bold shadow-sm">⚡</div>
+                      <span class="text-[10.5px] font-semibold text-slate-700">Messenger</span>
+                    </button>
+                    <button onclick="triggerShareChannel('copy_link')" class="p-2 rounded-xl hover:bg-slate-50 flex flex-col items-center gap-1.5">
+                      <div class="w-11 h-11 rounded-2xl bg-slate-200 text-slate-700 flex items-center justify-center text-lg font-bold shadow-sm">🔗</div>
+                      <span class="text-[10.5px] font-semibold text-slate-700">Copy Link</span>
+                    </button>
+                  </div>
+                  <button onclick="closeShareDrawer()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold bn">বন্ধ করো</button>
+                </div>
+              </div>
+
+              <!-- Android Gesture Bar -->
+              <div class="h-5 bg-white flex items-center justify-center shrink-0 z-20">
+                <div class="w-28 h-1 rounded-full bg-slate-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SYNCHRONIZED SCREEN SPEC & INTERACTIVE CORNER CASES -->
+        <aside class="xl:col-span-4 space-y-4" id="rightSpecColumn">
+          <!-- Populated dynamically on every screen transition -->
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PAN / ZOOM FLOW BOARD (ALL 5 SITUATIONS SIDE-BY-SIDE)        -->
+    <!-- =================================================================== -->
+    <section id="tab-board" class="ws-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Board Toolbar -->
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="boardLaneFilters">
+            <button onclick="filterBoardLane('all')" data-lane="all" class="lane-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#16205F] text-white">All 5 Lanes</button>
+            <button onclick="filterBoardLane('regular')" data-lane="regular" class="lane-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400">1. Regular Rank (4+)</button>
+            <button onclick="filterBoardLane('topper')" data-lane="topper" class="lane-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400">2. Topper (Rank 1–3)</button>
+            <button onclick="filterBoardLane('enrolled')" data-lane="enrolled" class="lane-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400">3. Already Enrolled</button>
+            <button onclick="filterBoardLane('later')" data-lane="later" class="lane-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 bn">4. পরে করবো / Not Out</button>
+            <button onclick="filterBoardLane('edge')" data-lane="edge" class="lane-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400">5. Async &amp; Edge Paths</button>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-500 mr-1 hidden sm:inline">Drag canvas · Ctrl+Scroll zoom · Click any tile to launch</span>
+            <button onclick="zoomBoard(0.88)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:border-indigo-400">−</button>
+            <span id="zoomPctLabel" class="px-2 font-mono text-xs font-semibold text-slate-600">85%</span>
+            <button onclick="zoomBoard(1.14)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:border-indigo-400">+</button>
+            <button onclick="resetBoardTransform()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700 hover:border-indigo-400">Reset View</button>
+          </div>
+        </div>
+
+        <!-- Infinite Pan/Zoom Viewport -->
+        <div id="boardViewport" class="board-grid relative h-[670px] overflow-hidden select-none">
+          <div id="boardStage" class="absolute top-0 left-0 origin-top-left p-8 space-y-8 will-change-transform">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CORNER CASES MASTER MATRIX (ALL 32 CASES)                    -->
+    <!-- =================================================================== -->
+    <section id="tab-matrix" class="ws-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Master Corner Cases &amp; QA Edge-Case Matrix (32 Cases)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Every screen edge case, validation rule, network fallback, and state guard — click <strong class="text-indigo-700">Test Live →</strong> on any row to simulate it immediately inside the phone prototype.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="ccSearchInput" oninput="renderMatrixTable()" type="text" placeholder="Search 32 corner cases..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs w-56 focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Screen Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 mb-4" id="matrixScreenPills">
+          <button onclick="setMatrixFilter('ALL')" data-mf="ALL" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-[#16205F] text-white">All Screens (32)</button>
+          <button onclick="setMatrixFilter('S1')" data-mf="S1" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S1 · Home &amp; Banners</button>
+          <button onclick="setMatrixFilter('S2')" data-mf="S2" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S2 · Dynamic Form</button>
+          <button onclick="setMatrixFilter('S3')" data-mf="S3" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S3 · Result Celebration</button>
+          <button onclick="setMatrixFilter('S4')" data-mf="S4" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S4a/b · Certificate</button>
+          <button onclick="setMatrixFilter('S5')" data-mf="S5" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S5a/b · Reminder Date</button>
+          <button onclick="setMatrixFilter('S6')" data-mf="S6" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S6/S6b · Next Course &amp; Pay</button>
+          <button onclick="setMatrixFilter('S7')" data-mf="S7" class="mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">S7 · Already Enrolled</button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                <th class="py-3 px-3.5">ID</th>
+                <th class="py-3 px-3.5">Screen</th>
+                <th class="py-3 px-3.5">Corner Case Scenario</th>
+                <th class="py-3 px-3.5">Expected UI / UX Behavior</th>
+                <th class="py-3 px-3.5">Backend / GraphQL / State Rule</th>
+                <th class="py-3 px-3.5 text-right">Interactive</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: COURSE MAPPING & CMS ANIMATED LESSONS DATA                   -->
+    <!-- =================================================================== -->
+    <section id="tab-mapping" class="ws-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Course Mapping Table -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Single-Course Config Architecture</span>
+              <h2 class="text-lg font-extrabold text-slate-900">Class &amp; Stream → Next-Course Mapping</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Strictly 1 hero course is resolved per student audience. Click <strong>Preview in S6 →</strong> to load that segment into the phone.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                  <th class="py-2.5 px-3">Student Now</th>
+                  <th class="py-2.5 px-3">Mapped Next Course (Bengali Title)</th>
+                  <th class="py-2.5 px-3">Offer Price</th>
+                  <th class="py-2.5 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="courseMappingTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CMS Animated Video Lessons Data (Crawled from api.shikho.com/graphql) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-600">Verified CMS GraphQL Data (`api.shikho.com/graphql`)</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">BD Curriculum Animated Video Lessons</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Used dynamically as social &amp; value proof inside S6 Next-Course cards so students see exact free &amp; full animated lesson counts for their upcoming class.</p>
+
+            <!-- Summary KPI Cards -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                <div class="text-[11px] font-bold text-indigo-600 uppercase">Free (Demo) Lessons</div>
+                <div class="text-2xl font-extrabold text-slate-900 mt-0.5">12,885</div>
+                <div class="text-[11px] text-slate-500">Publicly watchable across Classes 1–12</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-100">
+                <div class="text-[11px] font-bold text-pink-600 uppercase">Total Animated Lessons</div>
+                <div class="text-2xl font-extrabold text-slate-900 mt-0.5">19,089</div>
+                <div class="text-[11px] text-slate-500">BD Curriculum (Excl. WB / Admission / Skills)</div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                    <th class="py-2 px-3">Class</th>
+                    <th class="py-2 px-3 text-right">Free Demo</th>
+                    <th class="py-2 px-3 text-right">Total</th>
+                    <th class="py-2 px-3 w-32">Free Coverage</th>
+                  </tr>
+                </thead>
+                <tbody id="cmsLessonsTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mt-3 text-[11px] text-slate-400">
+            Source: Live Shikho CMS GraphQL crawl (Subjects → Chapters → Topics → Animated Videos, BD Curriculum).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: PRODUCT SPEC, DECISIONS, DATA & ANALYTICS                    -->
+    <!-- =================================================================== -->
+    <section id="tab-spec" class="ws-panel hidden space-y-6">
+      <!-- Executive Overview & Revision Diff -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+            Executive Overview · SC-3941 v2.0
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">Why We Build This &amp; What Changed in Revision v2.0</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            When students finish their school year-end final exams, two high-leverage product moments converge: (1) they receive their <strong>school class rank</strong>—a vital signal we never previously captured for personalization, sales segmentation, counselling, and motivation—and (2) they immediately graduate into their <strong>next academic class</strong>, making it the highest-intent moment of the year to convert them into their next-class Shikho Academic Program (or affirm &amp; activate students who already pre-enrolled).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+              <div class="text-xs font-extrabold text-rose-800 uppercase tracking-wider mb-2">✕ Dropped from Legacy Figma</div>
+              <ul class="text-xs text-rose-900 space-y-1.5 list-disc pl-4">
+                <li><strong>Physical Topper Gift / Prize box</strong> removed for Rank 1–3.</li>
+                <li><strong>Delivery address form</strong> completely removed.</li>
+                <li><strong>Result-card photo upload verification</strong> removed.</li>
+                <li><strong>Redundant fields</strong> hidden if already present on user profile.</li>
+                <li>Weak placeholder copy <span class="bn font-semibold">"পরের ধাপের কোর্স"</span> replaced.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+              <div class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider mb-2">✓ Added in SC-3941 v2.0</div>
+              <ul class="text-xs text-emerald-900 space-y-1.5 list-disc pl-4">
+                <li><strong>Smart Conditional Form (S2):</strong> Always asks Rank; asks Name, Class, School, Gender <em>only if missing</em> (all required).</li>
+                <li><strong>Pure Confetti + Trophy Celebration (S3)</strong> for Rank 1–3.</li>
+                <li><strong>Gender-based Avatar Fallback</strong> on certificate when no photo uploaded.</li>
+                <li><strong>High-Converting S6 Next-Course Screen</strong> → Native Course Details checkout.</li>
+                <li><strong>S7 Already-Enrolled Screen:</strong> Retention + Certificate Share advocacy.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Questions & Settled Summary -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-2">
+              Open Questions Tracker (4 Items)
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">Pending Final Sign-Off Before Release Flag</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">1. Seasonal Window Start &amp; End Dates</div>
+                <div class="text-slate-600 mt-0.5">Confirm exact remote-config start/end timestamps per vendor &amp; class cohort (SSC vs HSC vs Junior classes).</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">2. West Bengal (WB) Curriculum Inclusion</div>
+                <div class="text-slate-600 mt-0.5">Confirm whether WB classes &amp; course mappings ship in v1 or remain gated behind `vendor = BD` remote config.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">3. Celebration Audio / Lottie Sign-Off</div>
+                <div class="text-slate-600 mt-0.5">Confirm with Design whether S3 ships with Trophy + Confetti Lottie silently or includes celebratory chime SFX.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">4. Target Funnel KPI Benchmarks</div>
+                <div class="text-slate-600 mt-0.5">Lock target percentages for Prompt→Submit %, Cert Share %, and S6→Course Purchase conversion %.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Locked Product Decisions Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">9 Locked Product &amp; UX Decisions</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                <th class="py-2.5 px-4 w-1/3">Product Question</th>
+                <th class="py-2.5 px-4">Locked Decision (v2.0)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">1. Which fields do we collect on S2?</td><td class="py-2.5 px-4">Always <strong>Rank</strong> (`class_rank`). <strong>Name, Class, School, and Gender</strong> are shown <em>only if missing from the student's profile</em>—on the exact same single screen, and all visible text/select fields are <strong>required</strong> to proceed because the certificate renders them.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">2. Do Rank 1–3 toppers get a physical prize?</td><td class="py-2.5 px-4"><strong>No physical prize.</strong> Toppers (Rank 1, 2, or 3) see a personalized Gold/Silver/Bronze Trophy + Confetti celebration screen (S3). No delivery address, no result-card upload.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">3. Is the student photo required?</td><td class="py-2.5 px-4"><strong>Optional.</strong> If no photo is uploaded (and no profile photo exists), the certificate service uses a clean illustrated <strong>Male or Female student avatar</strong> matched to `gender`.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">4. What exam name is stored?</td><td class="py-2.5 px-4">Fixed string <code>"Final Result"</code> + `exam_year` (<code>2026</code>). Not a dropdown, not free-text input.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">5. Do we ask total class size (Rank X of N)?</td><td class="py-2.5 px-4"><strong>No.</strong> Only integer class position (`1` or greater).</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">6. How often does the Home prompt appear?</td><td class="py-2.5 px-4">Maximum <strong>once per calendar day</strong> when dismissed via `✕`. Tapping <span class="bn font-semibold">"পরে করবো"</span> lets the student pick their result date (`result_reminder_date`); daily prompt suppresses until that date, while a subtle Waiting Banner sits on Home.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">7. Where does payment happen?</td><td class="py-2.5 px-4">Inside Shikho's <strong>existing native Course Details screen (S6b)</strong>. Zero custom checkout built; pass `course_id` + `source = result_celebration`.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">8. How many courses are shown on S6?</td><td class="py-2.5 px-4"><strong>Strictly ONE mapped hero course</strong> for the student's current class &amp; stream. No carousels or multi-course clutter.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-slate-900">9. What if the student already bought that course?</td><td class="py-2.5 px-4">Route to <strong>S7 Already Enrolled</strong> instead of S6. Never re-sell. Celebrate (<span class="bn font-semibold">"আগামী বছর আমরা একসাথেই পড়বো!"</span>), display their active course, primary CTA <span class="bn font-semibold">"কোর্সে যাও"</span>, secondary CTA <span class="bn font-semibold">"সার্টিফিকেট শেয়ার করো"</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Data Schema & Analytics Spec -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Data Storage -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">Data Storage &amp; GraphQL (`CollectYearlyResult`)</h3>
+          <p class="text-xs text-slate-500 mb-3">Extends Apollo GraphQL `CollectYearlyResult` mutation + remote flags in `AppPreference` + Certificate Image Generator microservice.</p>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500 font-bold">
+                  <th class="py-2 px-3">Field / Key</th>
+                  <th class="py-2 px-3">Type</th>
+                  <th class="py-2 px-3">Rule &amp; Persistence</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">class_rank</td><td class="py-2 px-3 font-mono">Int!</td><td class="py-2 px-3">Required integer `>= 1` (Bengali digits normalized to ASCII int).</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">class_rank_exam</td><td class="py-2 px-3 font-mono">String!</td><td class="py-2 px-3">Hardcoded `"Final Result"`.</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">class_rank_exam_year</td><td class="py-2 px-3 font-mono">Int!</td><td class="py-2 px-3">Remote-configured season year (`2026`).</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">certificate_photo_url</td><td class="py-2 px-3 font-mono">String?</td><td class="py-2 px-3">Nullable S3 URL. Null triggers male/female avatar fallback by `gender`.</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">name / class / school / gender</td><td class="py-2 px-3 font-mono">Profile</td><td class="py-2 px-3">Mutated onto Student Profile <em>only</em> when previously null/empty.</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">certificate_url</td><td class="py-2 px-3 font-mono">String!</td><td class="py-2 px-3">Generated PNG URL from Certificate Image Generator service.</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-indigo-700">result_reminder_date</td><td class="py-2 px-3 font-mono">LocalDate?</td><td class="py-2 px-3">ISO date (`YYYY-MM-DD`) from S5a; schedules push &amp; suppresses daily sheet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Analytics Events -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">Analytics Events (`EventRepository` → CleverTap)</h3>
+          <p class="text-xs text-slate-500 mb-3">Dispatched through existing `EventRepository` pipeline to CleverTap, Firebase, Facebook &amp; TikTok.</p>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500 font-bold">
+                  <th class="py-2 px-3">Event Name</th>
+                  <th class="py-2 px-3">Trigger</th>
+                  <th class="py-2 px-3">Payload Properties</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">result_prompt_shown</td><td class="py-2 px-3">S1 invite bottom sheet rendered</td><td class="py-2 px-3 font-mono text-[11px]">student_class, exam_year, prompt_day_count</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">result_prompt_started</td><td class="py-2 px-3">Taps রেজাল্ট শেয়ার করো</td><td class="py-2 px-3 font-mono text-[11px]">entry_point (prompt | waiting_banner)</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">result_prompt_later</td><td class="py-2 px-3">Taps পরে করবো or ✕</td><td class="py-2 px-3 font-mono text-[11px]">action (date_flow | close_icon)</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">reminder_date_set</td><td class="py-2 px-3">Saves date on S5a</td><td class="py-2 px-3 font-mono text-[11px]">reminder_date, days_from_today</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">result_info_submitted</td><td class="py-2 px-3">Valid submit on S2</td><td class="py-2 px-3 font-mono text-[11px]">rank, exam_year, is_topper, has_photo, fields_asked[]</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">celebration_shown</td><td class="py-2 px-3">S3 rendered (rank 1–3)</td><td class="py-2 px-3 font-mono text-[11px]">rank (1 | 2 | 3), trophy_tier</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">certificate_generated</td><td class="py-2 px-3">S4b certificate ready</td><td class="py-2 px-3 font-mono text-[11px]">rank, avatar_mode (photo | gender_fallback)</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">certificate_shared</td><td class="py-2 px-3">Share / Download tapped</td><td class="py-2 px-3 font-mono text-[11px]">channel, source_screen (S4b | S7)</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">next_course_shown / _tapped</td><td class="py-2 px-3">S6 viewed / CTA tapped</td><td class="py-2 px-3 font-mono text-[11px]">course_id, price, discount_pct, student_class</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-pink-700">already_enrolled_shown / _cta</td><td class="py-2 px-3">S7 viewed / CTA tapped</td><td class="py-2 px-3 font-mono text-[11px]">course_id, action (go_to_course | share_cert)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-6 mt-8 text-center text-xs text-slate-400">
+    Shikho Product &amp; Design Specification · Ticket <strong class="text-slate-600">SC-3941 (v2.0 Revision)</strong> · Android SuperApp · Interactive Prototype &amp; 32 Corner-Case Simulator
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA, STATE ENGINE, PROTOTYPE RENDERERS & CORNER CASES    -->
+  <!-- ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. COURSE MAPPING & CMS ANIMATED VIDEO COUNTS DATA
+    --------------------------------------------------------------------- */
+    const SEGMENTS = [
+      {
+        key: 'c5', label: 'Class 5', bnClass: '৫ম শ্রেণি', topPill: "ক্লাস ৫ - এসএসসি'৩২",
+        fromBn: 'ক্লাস ৫', toBn: 'ক্লাস ৬',
+        nextCourseId: 'CRS-SSC32-C6',
+        nextCourseBn: "ক্লাস ৬ - SSC '32",
+        freeVideos: '৫৭৫+', totalVideos: '৭৬৫+',
+        price: '৳২,৫০০', oldPrice: '৳৩,৫০০', discount: '২৮% বিশেষ ছাড়'
+      },
+      {
+        key: 'c6', label: 'Class 6', bnClass: '৬ষ্ঠ শ্রেণি', topPill: "ক্লাস ৬ - এসএসসি'৩১",
+        fromBn: 'ক্লাস ৬', toBn: 'ক্লাস ৭',
+        nextCourseId: 'CRS-SSC31-C7',
+        nextCourseBn: "ক্লাস ৭ - SSC '31",
+        freeVideos: '৭০৫+', totalVideos: '৮৮২+',
+        price: '৳২,৮০০', oldPrice: '৳৪,০০০', discount: '৩০% বিশেষ ছাড়'
+      },
+      {
+        key: 'c7', label: 'Class 7', bnClass: '৭ম শ্রেণি', topPill: "ক্লাস ৭ - এসএসসি'৩০",
+        fromBn: 'ক্লাস ৭', toBn: 'ক্লাস ৮',
+        nextCourseId: 'CRS-SSC30-C8',
+        nextCourseBn: "ক্লাস ৮ - SSC '30",
+        freeVideos: '১,০৯৭+', totalVideos: '১,৪৯৮+',
+        price: '৳৩,০০০', oldPrice: '৳৪,২০০', discount: '২৮% বিশেষ ছাড়'
+      },
+      {
+        key: 'c8', label: 'Class 8', bnClass: '৮ম শ্রেণি', topPill: "ক্লাস ৮ - এসএসসি'২৯",
+        fromBn: 'ক্লাস ৮', toBn: 'ক্লাস ৯',
+        nextCourseId: 'CRS-SSC29-C9',
+        nextCourseBn: "ক্লাস ৯ - SSC '29 (বিজ্ঞান / মানবিক / কমন)",
+        freeVideos: '১,১৫২+', totalVideos: '১,৫৫৯+',
+        price: '৳৩,২০০', oldPrice: '৳৪,৫০০', discount: '২৯% বিশেষ ছাড়'
+      },
+      {
+        key: 'c9_sci', label: 'Class 9 — Science', bnClass: '৯ম শ্রেণি (বিজ্ঞান)', topPill: "ক্লাস ৯ - এসএসসি'২৮",
+        fromBn: 'ক্লাস ৯', toBn: 'ক্লাস ১০',
+        nextCourseId: 'CRS-SSC28-SCI',
+        nextCourseBn: "ক্লাস ১০ - SSC '28 বিজ্ঞান",
+        freeVideos: '১,৭৬৮+', totalVideos: '৪,৩৯০+',
+        price: '৳৩,৫০০', oldPrice: '৳৫,০০০', discount: '৩০% বিশেষ ছাড়'
+      },
+      {
+        key: 'c9_hum', label: 'Class 9 — Humanities', bnClass: '৯ম শ্রেণি (মানবিক)', topPill: "ক্লাস ৯ - এসএসসি'২৮",
+        fromBn: 'ক্লাস ৯', toBn: 'ক্লাস ১০',
+        nextCourseId: 'CRS-SSC28-HUM',
+        nextCourseBn: "ক্লাস ১০ - SSC '28 মানবিক",
+        freeVideos: '১,৭৬৮+', totalVideos: '৪,৩৯০+',
+        price: '৳৩,২০০', oldPrice: '৳৪,৫০০', discount: '২৯% বিশেষ ছাড়'
+      },
+      {
+        key: 'c9_bus', label: 'Class 9 — Business', bnClass: '৯ম শ্রেণি (ব্যবসায় শিক্ষা)', topPill: "ক্লাস ৯ - এসএসসি'২৮",
+        fromBn: 'ক্লাস ৯', toBn: 'ক্লাস ১০',
+        nextCourseId: 'CRS-SSC28-BUS',
+        nextCourseBn: "ক্লাস ১০ - SSC '28 ব্যবসায় শিক্ষা",
+        freeVideos: '১,৭৬৮+', totalVideos: '৪,৩৯০+',
+        price: '৳৩,২০০', oldPrice: '৳৪,৫০০', discount: '২৯% বিশেষ ছাড়'
+      },
+      {
+        key: 'c10_sci', label: 'Class 10 — Science', bnClass: '১০ম শ্রেণি (বিজ্ঞান)', topPill: "এসএসসি'২৭ - বিজ্ঞান",
+        fromBn: 'ক্লাস ১০', toBn: "SSC '27 ফাইনাল",
+        nextCourseId: 'CRS-SSC27-REV-SCI',
+        nextCourseBn: "লক্ষ্য GPA-5 SSC '27 বিজ্ঞান - রিভিশন + মডেল টেস্ট",
+        freeVideos: '১,৭৬৮+', totalVideos: '৪,৩৯০+',
+        price: '৳২,২০০', oldPrice: '৳৩,২০০', discount: '৩১% বিশেষ ছাড়'
+      },
+      {
+        key: 'c10_hum', label: 'Class 10 — Humanities', bnClass: '১০ম শ্রেণি (মানবিক)', topPill: "এসএসসি'২৭ - মানবিক",
+        fromBn: 'ক্লাস ১০', toBn: "SSC '27 ফাইনাল",
+        nextCourseId: 'CRS-SSC27-REV-HUM',
+        nextCourseBn: "লক্ষ্য GPA-5 SSC '27 মানবিক - রিভিশন + মডেল টেস্ট",
+        freeVideos: '১,৭৬৮+', totalVideos: '৪,৩৯০+',
+        price: '৳১,৯০০', oldPrice: '৳২,৮০০', discount: '৩২% বিশেষ ছাড়'
+      },
+      {
+        key: 'c10_bus', label: 'Class 10 — Business', bnClass: '১০ম শ্রেণি (ব্যবসায় শিক্ষা)', topPill: "এসএসসি'২৭ - ব্যবসায়",
+        fromBn: 'ক্লাস ১০', toBn: "SSC '27 ফাইনাল",
+        nextCourseId: 'CRS-SSC27-REV-COM',
+        nextCourseBn: "লক্ষ্য GPA-5 SSC '27 কমন - রিভিশন + মডেল টেস্ট",
+        freeVideos: '১,৭৬৮+', totalVideos: '৪,৩৯০+',
+        price: '৳১,৯০০', oldPrice: '৳২,৮০০', discount: '৩২% বিশেষ ছাড়'
+      },
+      {
+        key: 'c11_hsc28', label: "Class 11 — HSC '28 (By Group)", bnClass: 'একাদশ শ্রেণি (বিজ্ঞান)', topPill: "এইচএসসি'২৮ - একাদশ",
+        fromBn: 'ক্লাস ১১', toBn: "HSC '28 কমপ্লিট",
+        nextCourseId: 'CRS-HSC28-COMP',
+        nextCourseBn: "ক্লাস ১১ - HSC '28 (বিজ্ঞান) কমপ্লিট প্রিপারেশন",
+        freeVideos: '৬,৩৮৭+', totalVideos: '৮,৭৯৪+',
+        price: '৳৪,৫০০', oldPrice: '৳৬,৫০০', discount: '৩১% বিশেষ ছাড়'
+      },
+      {
+        key: 'c12_hsc27', label: "Class 12 — HSC '27 (By Group)", bnClass: 'দ্বাদশ শ্রেণি (বিজ্ঞান)', topPill: "এইচএসসি'২৭ - দ্বাদশ",
+        fromBn: 'ক্লাস ১২', toBn: "HSC '27 ফাইনাল",
+        nextCourseId: 'CRS-HSC27-GPA5',
+        nextCourseBn: "লক্ষ্য GPA-5 HSC '27 (বিজ্ঞান) - রিভিশন + মডেল টেস্ট",
+        freeVideos: '৬,৩৮৭+', totalVideos: '৮,৭৯৪+',
+        price: '৳২,৮০০', oldPrice: '৳৪,০০০', discount: '৩০% বিশেষ ছাড়'
+      }
+    ];
+
+    const CMS_LESSONS = [
+      { cls: 'Class 1', free: 128, total: 128 },
+      { cls: 'Class 2', free: 122, total: 122 },
+      { cls: 'Class 3', free: 221, total: 221 },
+      { cls: 'Class 4', free: 217, total: 217 },
+      { cls: 'Class 5', free: 513, total: 513 },
+      { cls: 'Class 6', free: 575, total: 765 },
+      { cls: 'Class 7', free: 705, total: 882 },
+      { cls: 'Class 8', free: 1097, total: 1498 },
+      { cls: 'Class 9', free: 1152, total: 1559 },
+      { cls: 'Class 10 (SSC)', free: 1768, total: 4390 },
+      { cls: 'Class 11–12 (HSC)', free: 6387, total: 8794 }
+    ];
+
+    /* ---------------------------------------------------------------------
+       2. SCREENS METADATA & 32 CORNER CASES CATALOG
+    --------------------------------------------------------------------- */
+    const SCREEN_STEPS = [
+      { id: 'S1',  short: 'S1 Home' },
+      { id: 'S1b', short: 'S1b Intro' },
+      { id: 'S2',  short: 'S2 Form' },
+      { id: 'S3',  short: 'S3 Trophy' },
+      { id: 'S4a', short: 'S4a Making' },
+      { id: 'S4b', short: 'S4b Cert' },
+      { id: 'S5a', short: 'S5a Date' },
+      { id: 'S5b', short: 'S5b Waiting' },
+      { id: 'S6',  short: 'S6 Next Course' },
+      { id: 'S6b', short: 'S6b Checkout' },
+      { id: 'S7',  short: 'S7 Enrolled' }
+    ];
+
+    const SCREEN_SPECS = {
+      S1: {
+        id: 'S1', title: 'Home Screen & Seasonal Result Prompt', badge: 'LIVE FIGMA', badgeColor: 'indigo',
+        entry: 'App launch on Home tab during seasonal window (`is_result_season = true`), student has not submitted `Final Result 2026` yet, and prompt not shown today.',
+        exit: 'Primary CTA → S1b Intro → S2 Form · Secondary "পরে করবো" → S5a Date Picker · Top-right ✕ → Dismisses for today (max 1/day).',
+        kv: [
+          ['Frequency Cap', 'Max 1 auto-prompt per calendar day (`AppPreference.last_result_prompt_date`).'],
+          ['Home Sub-States', '1) Bottom-sheet invite · 2) Waiting Banner (after S5b) · 3) Certificate Ready Banner (after S4b).'],
+          ['Eligibility', 'Active student in mapped BD classes (Class 5–12) during configured result window.']
+        ]
+      },
+      S1b: {
+        id: 'S1b', title: 'Intro Celebration Micro-Animation', badge: 'LIVE FIGMA', badgeColor: 'indigo',
+        entry: 'Tapped "রেজাল্ট শেয়ার করো" on S1 Home Card.',
+        exit: 'Auto-advances to S2 Form after 1.4s (or immediately on tapping "এড়িয়ে যাও →").',
+        kv: [
+          ['Purpose', 'Builds emotional momentum before asking for rank & profile details.'],
+          ['Fallback', 'Low-end device / Lottie failure skips straight to S2 without blocking.']
+        ]
+      },
+      S2: {
+        id: 'S2', title: 'Smart Conditional Profile & Rank Form', badge: 'UPDATED UX', badgeColor: 'pink',
+        entry: 'From S1b Intro, S1 Waiting Banner ("জমা দাও"), or Reminder Push deep-link.',
+        exit: 'Valid submit: Rank 1–3 → S3 Trophy Celebration · Rank 4+ → S4a Making Certificate.',
+        kv: [
+          ['Conditional Fields', 'Name, Class, School, Gender appear ONLY if missing in user profile. All visible fields are required (`*`).'],
+          ['Always Asked', 'Position / Rank (`পজিশন / র‍্যাঙ্ক *`) — integer >= 1. Supports Bengali (`১–৯`) & English digits.'],
+          ['Photo Rule', 'Optional (`ঐচ্ছিক`). Empty photo falls back to Male/Female illustrated avatar using `gender`.'],
+          ['Fixed Metadata', '`class_rank_exam = "Final Result"`, `class_rank_exam_year = 2026`. No total class size field.']
+        ]
+      },
+      S3: {
+        id: 'S3', title: 'Result Celebration (Every Student)', badge: 'UPDATED', badgeColor: 'amber',
+        entry: 'S2 Form submitted — shown to EVERY student, any rank. No topper vs regular split.',
+        exit: 'Primary CTA "আমার সার্টিফিকেট দেখি" → S4a Making Certificate.',
+        kv: [
+          ['Universal', 'Every student is celebrated the same way — no topper vs regular. Nobody is left out.'],
+          ['Personalised', 'Uses the student name, exact class rank & confetti so it feels like their own moment.'],
+          ['No prize', 'No gift, delivery address or result-card upload. Pure digital celebration + certificate.']
+        ]
+      },
+      S4a: {
+        id: 'S4a', title: 'Making Certificate (Async Loader Modal)', badge: 'LIVE FIGMA', badgeColor: 'indigo',
+        entry: 'Immediately after S2 (for Rank 4+) or after S3 "পরের ধাপ" (for Rank 1–3).',
+        exit: 'Certificate Image Generator returns PNG → S4b Certificate Modal · "হোমে ফিরে যাও" → S1 Home (background generation continues).',
+        kv: [
+          ['Service', 'Calls Certificate Image Generator microservice with name, rank, class, school, year, photo/avatar.'],
+          ['Non-blocking UX', 'If generation takes >1.5s, student can return Home safely; ready state surfaces via Home Banner.']
+        ]
+      },
+      S4b: {
+        id: 'S4b', title: 'Official Certificate (Share / Download)', badge: 'LIVE FIGMA', badgeColor: 'indigo',
+        entry: 'From S4a completion or tapping "সার্টিফিকেট দেখো এখনই!" banner on S1 Home.',
+        exit: 'Continue CTA or first-time Close `✕`: Not Enrolled → S6 Next Course · Already Enrolled → S7 Study Together.',
+        kv: [
+          ['Rendered Data', 'Name, Bengali ordinal rank (`১ম স্থান`), Class, School, `কৃতি শিক্ষার্থী ২০২৬`, Photo or Gender Avatar.'],
+          ['Advocacy Actions', 'Native Android Share Sheet (`शेয়ার`) + Gallery Save (`⬇`) firing `certificate_shared`.']
+        ]
+      },
+      S5a: {
+        id: 'S5a', title: '"পরে করবো" Result Date Picker', badge: 'LIVE FIGMA', badgeColor: 'indigo',
+        entry: 'Tapping "পরে করবো" on S1 Home prompt or pencil edit icon `✎` on S5b / S1 Waiting Banner.',
+        exit: 'Primary CTA "সেভ করো" → S5b Reminder Set Confirmation.',
+        kv: [
+          ['Date Constraint', 'Minimum selectable date = Today (`09 Dec 2026`). Past dates (`1–8 Dec`) disabled.'],
+          ['Window Cap', 'Maximum selectable date capped to season end + 15 days grace.']
+        ]
+      },
+      S5b: {
+        id: 'S5b', title: 'Reminder Set / Waiting Confirmation', badge: 'LIVE FIGMA', badgeColor: 'indigo',
+        entry: 'Saving `result_reminder_date` on S5a.',
+        exit: '"ঠিক আছে" → S1 Home with persistent editable Waiting Banner · Pencil `✎` → S5a to change date.',
+        kv: [
+          ['Suppression Rule', 'Suppresses daily bottom-sheet auto-popup until `today == result_reminder_date`.'],
+          ['Push Trigger', 'CleverTap / backend schedules reminder push notification at 10:00 AM on chosen date.']
+        ]
+      },
+      S6: {
+        id: 'S6', title: 'Next-Course Recommendation (Redesigned)', badge: 'NEW DESIGN', badgeColor: 'emerald',
+        entry: 'After S4b Certificate when student does NOT actively own the mapped next-class course.',
+        exit: 'Primary CTA → S6b Native Course Details & Payment · "পরে দেখবো" → S1 Home (retains Home shortcut).',
+        kv: [
+          ['Silicon Valley UX', 'Replaces generic "পরের ধাপের কোর্স" with personalized milestone headline + class jump + CMS lesson proof.'],
+          ['Single Course Rule', 'Strictly 1 mapped course from remote config (`class + group`). Never a multi-course list.'],
+          ['Safety Fallback', 'If student class has no mapped active course, skip S6 gracefully to S1 Home.']
+        ]
+      },
+      S6b: {
+        id: 'S6b', title: 'Existing Course Details → Native Payment', badge: 'NATIVE REUSE', badgeColor: 'indigo',
+        entry: 'Tapping "কোর্সটিতে ভর্তি হও" on S6.',
+        exit: 'Completes payment via existing bKash/Nagad/SSLCommerz checkout → Enrolled state (S7) · Back/Cancel → S6.',
+        kv: [
+          ['Zero New Checkout', 'Deep-links to existing `CourseDetailsFragment` with `course_id` and `source = result_celebration`.'],
+          ['Attribution', 'Preserves `source=result_celebration` through checkout completion for revenue attribution.']
+        ]
+      },
+      S7: {
+        id: 'S7', title: 'Already Enrolled — Study Together Next Year', badge: 'NEW DESIGN', badgeColor: 'emerald',
+        entry: 'After S4b Certificate when student ALREADY owns an active enrollment/bundle containing the mapped next course.',
+        exit: 'Primary "কোর্সে যাও" → Course Dashboard · Secondary "সার্টিফিকেট শেয়ার করো" → Android Share Sheet.',
+        kv: [
+          ['PM Strategy', 'Paid student = Retention + Advocacy moment, never a dead-end or duplicate sales pitch.'],
+          ['Dual Value', 'Activates early exploration of next-year course AND drives organic certificate sharing.']
+        ]
+      }
+    };
+
+    const CORNER_CASES = [
+      // S1 (5 cases)
+      { id: 'CC-1.1', group: 'S1', screen: 'S1', title: 'Daily 1x Frequency Cap (Dismissed Today)',
+        rule: 'Tapping ✕ records `last_prompt_date = 2026-12-09`. Bottom sheet will not auto-pop again until tomorrow, keeping Home uncluttered.',
+        backend: '`AppPreference.last_result_prompt_date == today` → suppress modal, show subtle inline card.',
+        sim: { homeSubstate: 'dismissed_today' } },
+      { id: 'CC-1.2', group: 'S1', screen: 'S1', title: 'Waiting State Active on Home (Editable Date)',
+        rule: 'After student picks Dec 17 via পরে করবো, Home shows persistent "তোমার ফলাফলের অপেক্ষায় আছি" card with editable date & early submit CTA.',
+        backend: '`result_reminder_date > today` && `certificate_url == null`.',
+        sim: { homeSubstate: 'waiting_banner', reminderDay: 17 } },
+      { id: 'CC-1.3', group: 'S1', screen: 'S1', title: 'Certificate Ready Persistent Home Banner',
+        rule: 'Once submitted, invite never shows again. Home displays "সার্টিফিকেট দেখো এখনই!" banner + quick chip to view Next Course.',
+        backend: '`certificate_url != null` → render `CertReadyHomeBanner`.',
+        sim: { homeSubstate: 'cert_ready' } },
+      { id: 'CC-1.4', group: 'S1', screen: 'S1', title: 'Reminder Date Arrived Today (Re-Prompt)',
+        rule: 'On the exact saved `result_reminder_date`, push notification fires and Home re-opens the invite with celebratory "আজ তোমার রেজাল্টের দিন!" badge.',
+        backend: '`result_reminder_date <= today` && `class_rank == null` → trigger prompt.',
+        sim: { homeSubstate: 'reminder_arrived' } },
+      { id: 'CC-1.5', group: 'S1', screen: 'S1', title: 'Out-of-Scope Cohort (Admission / Unmapped)',
+        rule: 'If student belongs to Admission/Skills or seasonal flag is off for their class, Home renders normal routine with zero result UI.',
+        backend: '`RemoteConfig.eligible_classes.contains(user.class) == false`.',
+        sim: { homeSubstate: 'ineligible_clean' } },
+
+      // S1b (1 case)
+      { id: 'CC-1b.1', group: 'S1', screen: 'S1b', title: 'Low-End RAM / Animation Skip Fallback',
+        rule: 'Students on 2GB RAM devices or slow Lottie load can tap "এড়িয়ে যাও →" immediately without waiting 1.4s.',
+        backend: 'Lottie load timeout >400ms auto-routes straight to S2.',
+        sim: { lowRamSkip: true } },
+
+      // S2 (8 cases)
+      { id: 'CC-2.1', group: 'S2', screen: 'S2', title: 'Complete Profile → 1-Field Rank-Only Fast Path',
+        rule: 'Profile already has Name, Class, School & Gender. All 4 fields hide automatically; student ONLY enters Rank + optional photo.',
+        backend: '`fields_asked: ["class_rank"]` — highest completion velocity.',
+        sim: { profileMode: 'complete' } },
+      { id: 'CC-2.2', group: 'S2', screen: 'S2', title: 'Partial Profile → Only Missing School & Gender Shown',
+        rule: 'Student signed up with Name & Class earlier, missing School & Gender. Form shows only School *, Gender *, and Rank *.',
+        backend: '`fields_asked: ["school", "gender", "class_rank"]`.',
+        sim: { profileMode: 'partial' } },
+      { id: 'CC-2.3', group: 'S2', screen: 'S2', title: 'All Missing Profile Fields Required Validation',
+        rule: 'Attempting to tap "এগিয়ে যাও" with empty Name/School/Gender/Rank blocks submit and highlights inline Bengali errors.',
+        backend: 'Client guard blocks `CollectYearlyResult` mutation until all visible `*` fields non-empty.',
+        sim: { profileMode: 'all_missing', triggerEmptyError: true } },
+      { id: 'CC-2.4', group: 'S2', screen: 'S2', title: 'No Photo Uploaded → Gender Avatar Fallback',
+        rule: 'Photo is optional. Removing photo previews clean Male/Female student avatar according to selected `জেন্ডার`.',
+        backend: '`certificate_photo_url = null` → Cert service picks `avatar_male_v2` or `avatar_female_v2`.',
+        sim: { hasPhoto: false, profileMode: 'all_missing' } },
+      { id: 'CC-2.5', group: 'S2', screen: 'S2', title: 'Invalid Rank (`0`, Negative, or Non-Numeric)',
+        rule: 'Entering `০` or `0` shows inline Bengali validation: "সঠিক র‍্যাঙ্ক দাও (১ বা তার বেশি সংখ্যা)".',
+        backend: 'Regex normalizes `০-৯` → `0-9`, parses Int, enforces `1 <= rank <= 999`.',
+        sim: { testRankInput: '০', triggerRankError: true } },
+      { id: 'CC-2.6', group: 'S2', screen: 'S2', title: 'Bengali Numeral Rank Normalization (`২` → `2`)',
+        rule: 'Typing Bengali digits like `২` or `১৫` is seamlessly accepted, normalized to integer `2` / `15`, and formatted as `২য় স্থান` on certificate.',
+        backend: 'Digit transliteration utility maps `\u09E6-\u09EF` to ASCII `0-9` pre-mutation.',
+        sim: { testRankInput: '২', triggerRankError: false } },
+      { id: 'CC-2.7', group: 'S2', screen: 'S2', title: 'Class 9–12 Missing Stream / Group Prompt',
+        rule: 'When Class 9–12 is selected on S2 and stream is missing, inline Science / Humanities / Business pills appear so S6 maps accurately.',
+        backend: 'Updates `student.department` (`SCIENCE` | `HUMANITIES` | `BUSINESS`).',
+        sim: { profileMode: 'all_missing', showStreamSelector: true } },
+      { id: 'CC-2.8', group: 'S2', screen: 'S2', title: 'Unlisted Rural School Custom Entry',
+        rule: 'If student school is not in autocomplete master list, free-text school name is accepted (trimmed, max 70 chars) so no student is blocked.',
+        backend: 'Stores `custom_school_name` string for certificate rendering.',
+        sim: { customSchoolMode: true } },
+
+      // S3 (3 cases)
+      { id: 'CC-3.1', group: 'S3', screen: 'S3', title: 'Rank 1 vs Rank 2 vs Rank 3 Dynamic Trophy Tier',
+        rule: 'Rank 1 displays Gold #1 Trophy ("১ম স্থান"), Rank 2 displays Silver #2 Trophy ("২য় স্থান"), Rank 3 displays Bronze #3 Trophy ("৩য় স্থান").',
+        backend: '`rank == 2` → Silver tier asset & ordinal copy.',
+        sim: { rank: 2 } },
+      { id: 'CC-3.2', group: 'S3', screen: 'S3', title: 'Rank 3 Bronze Tier + Zero Gift / Zero Address Promise',
+        rule: 'Verifies v2.0 revision compliance: Rank 3 gets Bronze Trophy + Confetti with ZERO mention of physical gifts, address, or result card upload.',
+        backend: 'Legacy prize & address endpoints deprecated.',
+        sim: { rank: 3 } },
+      { id: 'CC-3.3', group: 'S3', screen: 'S3', title: 'Back Navigation Guard After Submission',
+        rule: 'Pressing Android back on S3 asks/routes forward to Certificate (`S4a`) rather than re-submitting duplicate rank mutations.',
+        backend: '`CollectYearlyResult` is idempotent per `(user_id, exam_year)`.',
+        sim: { backGuardNotice: true } },
+
+      // S4a & S4b (6 cases)
+      { id: 'CC-4a.1', group: 'S4', screen: 'S4a', title: 'Slow Network (>3s) — Student Taps "হোমে ফিরে যাও"',
+        rule: 'Loader pauses auto-jump so you can test async behavior: tapping "হোমে ফিরে যাও" returns to S1 while worker completes certificate in background.',
+        backend: 'WorkManager polls `certificate_url` & posts in-app banner + push when ready.',
+        sim: { pauseCertGen: true } },
+      { id: 'CC-4a.2', group: 'S4', screen: 'S4a', title: 'Certificate Microservice 5xx / Timeout Retry',
+        rule: 'If Certificate Image Generator times out, modal shows friendly retry button ("আবার চেষ্টা করো") without losing submitted rank data.',
+        backend: 'Rank is already persisted; retry calls `RegenerateYearlyCertificate` only.',
+        sim: { certGenError: true } },
+      { id: 'CC-4b.1', group: 'S4', screen: 'S4b', title: 'Very Long Student Name & School Name Wrapping',
+        rule: 'Long 2-line Bengali name & long school name scale down gracefully inside the neon magenta plaque without clipping or overflowing.',
+        backend: 'Cert generator clamps font-size dynamically between `22px` and `15px` (max 2 lines).',
+        sim: { longCertText: true } },
+      { id: 'CC-4b.2', group: 'S4', screen: 'S4b', title: 'Male vs Female Avatar Fallback on Certificate',
+        rule: 'With no uploaded photo, switching gender to ছেলে renders the Male illustrated avatar inside the gold medal frame.',
+        backend: '`photo_url == null && gender == MALE` → `cert_avatar_male.svg`.',
+        sim: { hasPhoto: false, gender: 'male' } },
+      { id: 'CC-4b.3', group: 'S4', screen: 'S4b', title: 'Storage Permission Denied on Download',
+        rule: 'Uses Android Scoped Storage (`MediaStore`) on Android 10+; if legacy storage denied, prompts Share Sheet fallback.',
+        backend: 'Zero `WRITE_EXTERNAL_STORAGE` crash on Android 10–15.',
+        sim: { storageFallbackToast: true } },
+      { id: 'CC-4b.4', group: 'S4', screen: 'S4b', title: 'Dismissing Certificate (`✕`) Still Routes to S6 / S7',
+        rule: 'On first completion, tapping top-right `✕` on S4b still routes to S6 (or S7 if enrolled) so we never lose the post-exam course moment.',
+        backend: '`has_seen_post_cert_offer == false` → route S6/S7 once.',
+        sim: { closeRoutesToOffer: true } },
+
+      // S5a & S5b (3 cases)
+      { id: 'CC-5.1', group: 'S5', screen: 'S5a', title: 'Past Dates Disabled (`1–8 Dec` Unselectable)',
+        rule: 'Dates prior to today (`09 Dec 2026`) are visually greyed out and non-clickable; today (`9`) is ringed and selectable.',
+        backend: '`DatePickerValidator.from(LocalDate.now())`.',
+        sim: { highlightPastDisabled: true } },
+      { id: 'CC-5.2', group: 'S5', screen: 'S5a', title: 'Student Picks Today (`Dec 9`) as Result Date',
+        rule: 'Selecting Dec 9 shows smart tip: "আজই রেজাল্ট পেলে সরাসরি রেজাল্ট শেয়ার করতে পারো!" or schedules evening 7 PM check-in.',
+        backend: 'If `selected == today`, schedules same-day evening push at 19:00 BST.',
+        sim: { reminderDay: 9 } },
+      { id: 'CC-5.3', group: 'S5', screen: 'S5b', title: 'Editing Saved Reminder Date via Pencil (`✎`)',
+        rule: 'Tapping `✎` next to `১৭ ডিসেম্বর, ২০২৬` re-opens S5a pre-selected on Dec 17 so student can shift date if school delays results.',
+        backend: 'Overwrites `result_reminder_date` & cancels prior scheduled notification.',
+        sim: { editDateHighlight: true } },
+
+      // S6 & S6b (4 cases)
+      { id: 'CC-6.1', group: 'S6', screen: 'S6', title: 'Class 8 → Class 9 Stream Selection Pill on S6',
+        rule: 'Class 8 students moving to Class 9 can toggle Science / Humanities / Common tabs right on S6 to preview their exact Class 9 course.',
+        backend: 'Maps Class 8 to default `SSC 29 Science` with stream switcher.',
+        sim: { segmentKey: 'c8', c8StreamToggle: true } },
+      { id: 'CC-6.2', group: 'S6', screen: 'S6', title: 'Unmapped Class / Course Unpublished Graceful Skip',
+        rule: 'If remote config has no active `next_course_id` for the student cohort, S6 shows safe fallback notice (and auto-skips to Home in production).',
+        backend: 'If `mappedCourse == null || !mappedCourse.isPublished`, skip S6 → S1 Home.',
+        sim: { unmappedFallback: true } },
+      { id: 'CC-6.3', group: 'S6', screen: 'S6', title: 'No Active Promo Discount (Regular MRP Only)',
+        rule: 'When `discount_price == mrp`, strikethrough price and "% বিশেষ ছাড়" badge hide cleanly so `৳৫,০০০ == ৳৫,০০০` never renders.',
+        backend: 'Show strikethrough iff `offer_price < regular_price`.',
+        sim: { noDiscountMode: true } },
+      { id: 'CC-6.4', group: 'S6', screen: 'S6b', title: 'Payment Cancelled / Failed in Native Checkout',
+        rule: 'If student cancels bKash/Nagad on S6b, native Course Details handles retry and keeps S6 offer accessible via Home banner.',
+        backend: 'Preserves `result_celebration` offer banner on Home until enrolled or season ends.',
+        sim: { paymentCancelledState: true } },
+
+      // S7 (2 cases)
+      { id: 'CC-7.1', group: 'S7', screen: 'S7', title: 'Owned via Multi-Year Bundle / Early-Bird',
+        rule: 'Student bought an SSC Full Bundle covering Class 9 + Class 10. Entitlement check matches child course ID and routes to S7 (never double-sells).',
+        backend: 'Checks both direct `enrolled_course_ids` and `bundle_child_course_ids`.',
+        sim: { enrolled: true, bundleMatch: true } },
+      { id: 'CC-7.2', group: 'S7', screen: 'S7', title: 'Next-Year Live Classes Start Jan 2027 (Orientation Mode)',
+        rule: 'When live classes start next month, S7 shows batch start pill ("ব্যাচ শুরু: ১ জানুয়ারি ২০২৭ · অ্যানিমেটেড লেসন এখনই দেখো") so "কোর্সে যাও" feels immediately rewarding.',
+        backend: 'Reads `course.orientation_unlocked = true` & `live_start_date`.',
+        sim: { enrolled: true, upcomingBatchNotice: true } }
+    ];
+
+    /* ---------------------------------------------------------------------
+       3. LIVE APPLICATION STATE
+    --------------------------------------------------------------------- */
+    const state = {
+      activeWorkspaceTab: 'prototype',
+      currentScreen: 'S1',
+      preset: 'topper',
+      profileMode: 'all_missing', // 'all_missing' | 'partial' | 'complete'
+      segmentKey: 'c9_sci',
+      hasPhoto: true,
+      enrolled: false,
+      // Student form values
+      studentName: 'সামিয়া ইসলাম',
+      studentSchool: 'ছুলিয়াপাড়া মাধ্যমিক বিদ্যালয়, রংপুর',
+      gender: 'female', // 'female' | 'male'
+      selectedStream: 'বিজ্ঞান',
+      rankInput: '১',
+      rankInt: 1,
+      reminderDay: 17,
+      c8Stream: 'বিজ্ঞান',
+      // Corner case simulation flags
+      activeCC: null,
+      simFlags: {},
+      formErrors: {},
+      events: []
+    };
+
+    let autoTimer = null;
+
+    function getSegment() {
+      return SEGMENTS.find(s => s.key === state.segmentKey) || SEGMENTS[4];
+    }
+
+    /* Bengali numeral helpers */
+    const EN_TO_BN = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+    const BN_TO_EN = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+
+    function toBnDigits(val) {
+      return String(val).replace(/[0-9]/g, d => EN_TO_BN[d] || d);
+    }
+    function parseRankToInt(raw) {
+      const cleaned = String(raw || '').trim().replace(/[০-৯]/g, d => BN_TO_EN[d] || d);
+      if (!/^\d+$/.test(cleaned)) return NaN;
+      return parseInt(cleaned, 10);
+    }
+    function bnRankOrdinal(n) {
+      if (n === 1) return '১ম স্থান';
+      if (n === 2) return '২য় স্থান';
+      if (n === 3) return '৩য় স্থান';
+      if (n === 4) return '৪র্থ স্থান';
+      if (n === 5) return '৫ম স্থান';
+      if (n === 6) return '৬ষ্ঠ স্থান';
+      if (n === 7) return '৭ম স্থান';
+      if (n === 8) return '৮ম স্থান';
+      if (n === 9) return '৯ম স্থান';
+      if (n === 10) return '১০ম স্থান';
+      return toBnDigits(n) + 'তম স্থান';
+    }
+
+    /* ---------------------------------------------------------------------
+       4. CLEVERTAP ANALYTICS LOGGER
+    --------------------------------------------------------------------- */
+    function logEvent(name, props = {}) {
+      const time = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      state.events.unshift({ time, name, props });
+      if (state.events.length > 18) state.events.pop();
+      renderEventConsole();
+    }
+
+    function clearEvents() {
+      state.events = [];
+      renderEventConsole();
+    }
+
+    function renderEventConsole() {
+      const el = document.getElementById('eventConsole');
+      if (!el) return;
+      if (state.events.length === 0) {
+        el.innerHTML = `<div class="text-slate-500 italic py-2">Interact with the phone to inspect live CleverTap events...</div>`;
+        return;
+      }
+      el.innerHTML = state.events.map(ev => `
+        <div class="p-2 rounded-lg bg-slate-800/90 border border-slate-700/70">
+          <div class="flex items-center justify-between">
+            <span class="text-emerald-400 font-bold">${ev.name}</span>
+            <span class="text-slate-500 text-[9.5px]">${ev.time}</span>
+          </div>
+          <div class="text-slate-300 text-[10px] mt-0.5 break-all">${JSON.stringify(ev.props)}</div>
+        </div>
+      `).join('');
+    }
+
+    /* ---------------------------------------------------------------------
+       5. INLINE SVG ILLUSTRATIONS (ZERO EXTERNAL BROKEN ASSETS)
+    --------------------------------------------------------------------- */
+    function svgShikhoHeaderLogo() {
+      return `<img src="shikho-logo.svg" alt="Shikho" class="h-6 w-auto" />`;
+    }
+
+    function svgCertHandIllustration(sizeCls = 'w-24 h-24') {
+      return `
+        <svg class="${sizeCls} mx-auto" viewBox="0 0 120 110" fill="none">
+          <circle cx="60" cy="52" r="40" fill="#EEF2FF"/>
+          <!-- Graduation cap floating -->
+          <path d="M16 38L28 32L40 38L28 44L16 38Z" fill="#1E293B"/>
+          <path d="M21 41V46C21 48 35 48 35 46V41" fill="#334155"/>
+          <path d="M38 39V46" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+          <!-- Certificate Frame -->
+          <g transform="rotate(-5 62 44)">
+            <rect x="35" y="16" width="54" height="44" rx="5" fill="#FFFFFF" stroke="#E2008D" stroke-width="4"/>
+            <path d="M58 24L63 27L60 30L56 27L58 24Z" fill="#16205F"/>
+            <rect x="43" y="34" width="38" height="2.8" rx="1.4" fill="#2E3B9E"/>
+            <rect x="43" y="40" width="30" height="2.5" rx="1.2" fill="#94A3B8"/>
+            <rect x="43" y="46" width="24" height="2.5" rx="1.2" fill="#CBD5E1"/>
+            <!-- Gold Ribbon Seal -->
+            <circle cx="77" cy="52" r="7" fill="#FBBF24" stroke="#F59E0B" stroke-width="2"/>
+            <path d="M74 58L72 66L77 63L82 66L80 58" fill="#F59E0B"/>
+          </g>
+          <!-- Hand holding cert -->
+          <path d="M54 64C54 60 63 59 64 65L65 82H53L54 64Z" fill="#F97316"/>
+          <rect x="51" y="81" width="16" height="15" rx="2" fill="#2563EB"/>
+          <!-- Mini Gold Trophy & Sparkles -->
+          <path d="M88 64H100L98 73C97.5 76 90.5 76 90 73L88 64Z" fill="#FBBF24"/>
+          <rect x="92.5" y="74" width="3" height="5" fill="#F59E0B"/>
+          <rect x="89" y="79" width="10" height="2.5" rx="1" fill="#D97706"/>
+          <circle cx="96" cy="24" r="2.2" fill="#FBBF24"/>
+          <circle cx="25" cy="64" r="2" fill="#E2008D"/>
+        </svg>
+      `;
+    }
+
+    function svgStudentAvatar(mode, gender) {
+      if (mode === 'photo') {
+        // Illustrated realistic portrait style SVG (uploaded student photo)
+        return `
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="photoBg" x1="0" y1="0" x2="100" y2="100">
+                <stop offset="0%" stop-color="#DBEAFE"/>
+                <stop offset="100%" stop-color="#FCE7F3"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#photoBg)"/>
+            <!-- Hair back -->
+            <path d="M24 48C24 26 36 18 50 18C64 18 76 26 76 48V78H24V48Z" fill="#1E293B"/>
+            <!-- Shoulders -->
+            <path d="M18 98C20 79 33 73 50 73C67 73 80 79 82 98H18Z" fill="#EC4899"/>
+            <path d="M38 73L50 84L62 73" fill="#FBCFE8"/>
+            <!-- Neck & Face -->
+            <rect x="44" y="61" width="12" height="15" rx="5" fill="#FDBA74"/>
+            <ellipse cx="50" cy="46" rx="18" ry="21" fill="#FED7AA"/>
+            <!-- Front hair -->
+            <path d="M32 42C34 27 46 23 55 25C63 27 68 34 68 42C63 35 55 33 46 34C38 35 34 39 32 42Z" fill="#1E293B"/>
+            <!-- Glasses -->
+            <rect x="36" y="42" width="11" height="8" rx="3" stroke="#334155" stroke-width="2" fill="#FFFFFF" fill-opacity="0.35"/>
+            <rect x="53" y="42" width="11" height="8" rx="3" stroke="#334155" stroke-width="2" fill="#FFFFFF" fill-opacity="0.35"/>
+            <line x1="47" y1="46" x2="53" y2="46" stroke="#334155" stroke-width="2"/>
+            <circle cx="41.5" cy="46" r="1.6" fill="#0F172A"/>
+            <circle cx="58.5" cy="46" r="1.6" fill="#0F172A"/>
+            <!-- Smile -->
+            <path d="M44 55C46 58 54 58 56 55" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (gender === 'male') {
+        return `
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" fill="#E0E7FF"/>
+            <path d="M20 98C22 78 34 72 50 72C66 72 78 78 80 98H20Z" fill="#3B82F6"/>
+            <rect x="44" y="60" width="12" height="14" rx="5" fill="#FDBA74"/>
+            <ellipse cx="50" cy="45" rx="17" ry="19" fill="#FED7AA"/>
+            <path d="M32 41C32 25 42 20 52 21C62 22 68 29 67 41C62 33 41 32 32 41Z" fill="#1E293B"/>
+            <circle cx="43" cy="45" r="1.8" fill="#1E293B"/>
+            <circle cx="57" cy="45" r="1.8" fill="#1E293B"/>
+            <path d="M45 54C47 56.5 53 56.5 55 54" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      // Female default generic avatar
+      return `
+        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+          <rect width="100" height="100" fill="#FCE7F3"/>
+          <path d="M25 46C25 26 36 19 50 19C64 19 75 26 75 46V75H25V46Z" fill="#312E81"/>
+          <path d="M20 98C22 78 34 72 50 72C66 72 78 78 80 98H20Z" fill="#E2008D"/>
+          <rect x="44" y="60" width="12" height="14" rx="5" fill="#FDBA74"/>
+          <ellipse cx="50" cy="45" rx="17" ry="19" fill="#FED7AA"/>
+          <path d="M33 41C36 28 48 25 58 28C64 30 67 35 67 41C60 35 42 34 33 41Z" fill="#312E81"/>
+          <circle cx="43" cy="45" r="1.8" fill="#1E293B"/>
+          <circle cx="57" cy="45" r="1.8" fill="#1E293B"/>
+          <path d="M45 54C47 56.5 53 56.5 55 54" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function svgTrophyTier(rank) {
+      const palettes = {
+        1: { main: '#FBBF24', dark: '#D97706', light: '#FEF08A', rim: '#F59E0B', num: '1', label: 'GOLD' },
+        2: { main: '#CBD5E1', dark: '#64748B', light: '#F8FAFC', rim: '#94A3B8', num: '2', label: 'SILVER' },
+        3: { main: '#FDBA74', dark: '#C2410C', light: '#FFEDD5', rim: '#EA580C', num: '3', label: 'BRONZE' }
+      };
+      const p = palettes[rank] || palettes[1];
+      return `
+        <svg class="w-44 h-44 mx-auto drop-shadow-lg" viewBox="0 0 180 180" fill="none">
+          <!-- Handles -->
+          <path d="M44 46H26C22 46 20 51 21 57C24 76 38 92 56 96" stroke="${p.rim}" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M136 46H154C158 46 160 51 159 57C156 76 142 92 124 96" stroke="${p.rim}" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <!-- Cup Body -->
+          <path d="M42 34H138L130 88C127 110 110 122 90 122C70 122 53 110 50 88L42 34Z" fill="${p.main}"/>
+          <path d="M42 34H74L78 120C62 116 52 104 50 88L42 34Z" fill="${p.light}" fill-opacity="0.35"/>
+          <!-- Top Rim -->
+          <rect x="38" y="28" width="104" height="9" rx="4.5" fill="${p.rim}"/>
+          <!-- Center Medallion -->
+          <circle cx="90" cy="72" r="22" fill="${p.rim}" fill-opacity="0.35" stroke="${p.light}" stroke-width="2.5"/>
+          <text x="90" y="81" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.num}</text>
+          <!-- Stem -->
+          <path d="M81 121H99L104 144H76L81 121Z" fill="${p.rim}"/>
+          <!-- Wooden Pedestal -->
+          <rect x="56" y="144" width="68" height="22" rx="4" fill="#78350F"/>
+          <rect x="48" y="163" width="84" height="7" rx="3" fill="#451A03"/>
+          <!-- Gold Nameplate -->
+          <rect x="67" y="150" width="46" height="10" rx="2" fill="#FBBF24"/>
+          <line x1="72" y1="154" x2="108" y2="154" stroke="#92400E" stroke-width="1.5"/>
+          <line x1="76" y1="157" x2="104" y2="157" stroke="#92400E" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+
+    /* ---------------------------------------------------------------------
+       6. CONFETTI CANVAS ENGINE (FOR S3 TOPPER & S7 ALREADY ENROLLED)
+    --------------------------------------------------------------------- */
+    let confettiAnimId = null;
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = 358;
+      canvas.height = 758;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      const colors = ['#2E3B9E', '#E2008D', '#F59E0B', '#10B981', '#EC4899', '#3B82F6'];
+      const particles = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        w: 5 + Math.random() * 5,
+        h: 8 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.2 + Math.random() * 2.8,
+        vx: -1.2 + Math.random() * 2.4,
+        rot: Math.random() * Math.PI,
+        vrot: -0.1 + Math.random() * 0.2
+      }));
+
+      let frames = 0;
+      function step() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y < canvas.height + 20) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive && frames < 230) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      step();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const canvas = document.getElementById('confettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       7. TOAST & SHARE SHEET HELPERS
+    --------------------------------------------------------------------- */
+    let toastTimer = null;
+    function showPhoneToast(msg) {
+      const toast = document.getElementById('phoneToast');
+      const label = document.getElementById('phoneToastMsg');
+      if (!toast || !label) return;
+      label.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function openShareDrawer(sourceScreen) {
+      state.shareSource = sourceScreen || state.currentScreen;
+      document.getElementById('shareDrawerOverlay').classList.remove('hidden');
+    }
+    function closeShareDrawer() {
+      document.getElementById('shareDrawerOverlay').classList.add('hidden');
+    }
+    function triggerShareChannel(channel) {
+      closeShareDrawer();
+      logEvent('certificate_shared', {
+        channel,
+        source_screen: state.shareSource || state.currentScreen,
+        rank: state.rankInt
+      });
+      showPhoneToast(`সার্টিফিকেট ${channel === 'copy_link' ? 'লিংক কপি হয়েছে' : 'শেয়ার করা হয়েছে'}!`);
+    }
+
+    /* ---------------------------------------------------------------------
+       8. NAVIGATION & SCREEN RENDERING ENGINE
+    --------------------------------------------------------------------- */
+    function goToScreen(screenId, skipAutoLog = false) {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      stopConfetti();
+      state.currentScreen = screenId;
+      state.formErrors = {};
+
+      const seg = getSegment();
+
+      if (!skipAutoLog) {
+        if (screenId === 'S1') logEvent('result_prompt_shown', { student_class: seg.label, exam_year: 2026 });
+        if (screenId === 'S3') logEvent('celebration_shown', { rank: state.rankInt, trophy_tier: state.rankInt === 1 ? 'gold' : state.rankInt === 2 ? 'silver' : 'bronze' });
+        if (screenId === 'S4b') logEvent('certificate_generated', { rank: state.rankInt, avatar_mode: state.hasPhoto ? 'photo' : 'gender_fallback' });
+        if (screenId === 'S6') logEvent('next_course_shown', { course_id: seg.nextCourseId, price: seg.price, student_class: seg.label });
+        if (screenId === 'S7') logEvent('already_enrolled_shown', { course_id: seg.nextCourseId });
+      }
+
+      renderStepper();
+      renderPhoneViewport();
+      renderRightSpecPanel();
+
+      // Screen-specific post-render effects
+      if (screenId === 'S3' || screenId === 'S7') {
+        setTimeout(fireConfetti, 80);
+      }
+      if (screenId === 'S1b' && !state.simFlags.lowRamSkip) {
+        autoTimer = setTimeout(() => goToScreen('S2'), 1400);
+      }
+      if (screenId === 'S4a' && !state.simFlags.pauseCertGen && !state.simFlags.certGenError) {
+        autoTimer = setTimeout(() => goToScreen('S4b'), 1300);
+      }
+    }
+
+    function renderStepper() {
+      const bar = document.getElementById('screenStepper');
+      if (!bar) return;
+      bar.innerHTML = SCREEN_STEPS.map(st => {
+        const active = st.id === state.currentScreen;
+        return `
+          <button onclick="clearCCAndGo('${st.id}')" class="shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${
+            active
+              ? 'bg-[#16205F] text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+          }">${st.short}</button>
+        `;
+      }).join('');
+    }
+
+    function clearCCAndGo(screenId) {
+      state.activeCC = null;
+      state.simFlags = {};
+      updateCCBanner();
+      goToScreen(screenId);
+    }
+
+    /* Shikho Home Background Component (reused behind modals S1, S4a, S4b, S5a, S5b) */
+    function renderShikhoHomeBase(inlineBannerHtml = '') {
+      const seg = getSegment();
+      return `
+        <div class="flex-1 flex flex-col bg-[#F5F7FB] overflow-y-auto no-scrollbar">
+          <!-- Shikho App Header -->
+          <div class="bg-white px-4 py-2.5 flex items-center justify-between border-b border-slate-100">
+            ${svgShikhoHeaderLogo()}
+            <div class="flex items-center gap-2">
+              <span class="text-[#E2008D] text-sm">✦</span>
+              <span class="px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10.5px] font-bold text-slate-700 bn">${seg.topPill}</span>
+              <div class="w-7 h-7 rounded-full overflow-hidden border border-indigo-200">
+                ${svgStudentAvatar(state.hasPhoto ? 'photo' : 'avatar', state.gender)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Home Scroll Body -->
+          <div class="p-3.5 space-y-3 flex-1">
+            ${inlineBannerHtml}
+
+            <!-- আজকের রুটিন -->
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <div class="text-xs font-bold text-slate-900 bn">আজকের রুটিন</div>
+                  <div class="text-[10.5px] text-slate-400 bn">তোমার প্রতিদিনের রুটিন দেখে নাও</div>
+                </div>
+                <span class="text-[11px] font-bold text-[#2E3B9E] bn bg-indigo-50 px-2.5 py-1 rounded-lg">রুটিন দেখো →</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border-l-4 border-[#2E3B9E]">
+                <div class="text-[10px] font-semibold text-slate-400 bn">মডেল টেস্ট · রাত ৮:৩০</div>
+                <div class="text-xs font-bold text-slate-800 bn mt-0.5">সাধারণ গণিত - অধ্যায় ১, ২, ৩</div>
+              </div>
+            </div>
+
+            <!-- তোমার প্রোগ্রাম -->
+            <div class="bg-gradient-to-r from-[#16205F] to-[#2E3B9E] rounded-2xl p-3.5 text-white shadow-sm">
+              <div class="text-[10px] uppercase tracking-wider opacity-80 bn">তোমার প্রোগ্রাম</div>
+              <div class="text-xs font-bold bn mt-0.5">${seg.topPill} · একাডেমিক প্রোগ্রাম</div>
+              <div class="mt-2 flex items-center gap-2 text-[10.5px] bn">
+                <span class="px-2 py-0.5 rounded bg-white/15">লাইভ ক্লাস</span>
+                <span class="px-2 py-0.5 rounded bg-white/15">অ্যানিমেটেড লেসন</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shikho Bottom Nav -->
+          <div class="h-14 bg-white border-t border-slate-200 grid grid-cols-4 items-center text-center text-[10.5px] bn shrink-0">
+            <div class="text-[#E2008D] font-bold flex flex-col items-center">
+              <span>🏠</span><span>হোম</span>
+            </div>
+            <div class="text-slate-400 font-medium flex flex-col items-center">
+              <span>📅</span><span>রুটিন</span>
+            </div>
+            <div class="text-slate-400 font-medium flex flex-col items-center">
+              <span>📘</span><span>কোর্স</span>
+            </div>
+            <div class="text-slate-400 font-medium flex flex-col items-center">
+              <span>✉️</span><span>ইনবক্স</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Master Phone Screen Renderer */
+    function renderPhoneViewport() {
+      const vp = document.getElementById('phoneViewport');
+      const statusBar = document.getElementById('phoneStatusBar');
+      if (!vp) return;
+
+      const seg = getSegment();
+      // Adjust status bar tint for warm celebration screen
+      statusBar.className = `h-8 px-5 flex items-center justify-between text-[11px] font-bold select-none shrink-0 z-20 ${
+        state.currentScreen === 'S3' ? 'bg-[#FDE68A] text-slate-900' :
+        state.currentScreen === 'S1b' ? 'bg-[#1E1B4B] text-white' :
+        'bg-white text-slate-900'
+      }`;
+
+      /* -------------------- S1: HOME SCREEN + PROMPT -------------------- */
+      if (state.currentScreen === 'S1') {
+        const sub = state.simFlags.homeSubstate || 'invite_modal';
+
+        if (sub === 'dismissed_today') {
+          const inlineCard = `
+            <div class="bg-white rounded-2xl p-3.5 border border-indigo-200 shadow-sm flex items-center justify-between gap-2 anim-pop">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-lg">🎓</div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 bn">বার্ষিক পরীক্ষার রেজাল্ট শেয়ার করো</div>
+                  <div class="text-[10.5px] text-slate-500 bn">পপ-আপ আজকের জন্য বন্ধ · চাইলে এখান থেকে শুরু করো</div>
+                </div>
+              </div>
+              <button onclick="startResultFlow('inline_card')" class="px-3 py-1.5 rounded-xl bg-[#2E3B9E] text-white text-[11px] font-bold bn shrink-0">শুরু করো</button>
+            </div>`;
+          vp.innerHTML = renderShikhoHomeBase(inlineCard);
+          return;
+        }
+
+        if (sub === 'waiting_banner') {
+          const inlineCard = `
+            <div class="bg-white rounded-2xl p-3.5 border-2 border-indigo-200 shadow-sm space-y-2.5 anim-pop">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-[#2E3B9E] text-[10.5px] font-bold bn">📅 ${toBnDigits(state.reminderDay)} ডিসেম্বর, ২০২৬</span>
+                <button onclick="goToScreen('S5a')" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 bn">✎ তারিখ বদলাও</button>
+              </div>
+              <div class="text-xs font-bold text-slate-900 bn">তোমার ফলাফলের অপেক্ষায় আছি!</div>
+              <div class="text-[11px] text-slate-500 bn">রেজাল্ট পেয়ে গেলে এখনই জমা দিয়ে সার্টিফিকেট নিয়ে নাও।</div>
+              <button onclick="startResultFlow('waiting_banner')" class="w-full py-2 rounded-xl bg-[#2E3B9E] text-white text-xs font-bold bn">এখনই রেজাল্ট শেয়ার করো →</button>
+            </div>`;
+          vp.innerHTML = renderShikhoHomeBase(inlineCard);
+          return;
+        }
+
+        if (sub === 'cert_ready') {
+          const inlineCard = `
+            <div class="space-y-2 anim-pop">
+              <div onclick="goToScreen('S4b')" class="cursor-pointer bg-white rounded-2xl p-3.5 border border-emerald-200 shadow-sm flex items-center justify-between hover:border-emerald-400 transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-lg">🏅</div>
+                  <div>
+                    <div class="text-xs font-bold text-[#16205F] bn">সার্টিফিকেট দেখো এখনই!</div>
+                    <div class="text-[10.5px] text-slate-500 bn">ডাউনলোড বা শেয়ার করতে এখানে ক্লিক করো</div>
+                  </div>
+                </div>
+                <span class="text-slate-400 font-bold">›</span>
+              </div>
+              <button onclick="routePostCertificate()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#16205F] to-[#2E3B9E] text-white text-[11px] font-bold bn flex items-center justify-between">
+                <span>🚀 পরের ক্লাসের কোর্স: ${seg.nextCourseBn}</span>
+                <span>দেখো →</span>
+              </button>
+            </div>`;
+          vp.innerHTML = renderShikhoHomeBase(inlineCard);
+          return;
+        }
+
+        if (sub === 'ineligible_clean') {
+          const note = `
+            <div class="px-3 py-2 rounded-xl bg-slate-200/70 text-slate-600 text-[10.5px] font-semibold">
+              Guard Active: Student cohort is ineligible / outside result window — zero prompt shown.
+            </div>`;
+          vp.innerHTML = renderShikhoHomeBase(note);
+          return;
+        }
+
+        // Default S1: Bottom-Sheet Invite Modal over Home
+        const reminderTag = sub === 'reminder_arrived'
+          ? `<div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10.5px] font-bold bn mb-1">🔔 আজ তোমার রেজাল্টের নির্ধারিত দিন!</div>`
+          : '';
+        vp.innerHTML = `
+          <div class="flex-1 relative flex flex-col overflow-hidden">
+            ${renderShikhoHomeBase()}
+            <!-- Dimmed Backdrop + Premium Celebration Modal (Figma match) -->
+            <div class="absolute inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-10">
+              <div class="relative w-full max-w-[320px] rounded-[28px] px-5 pb-5 pt-16 shadow-2xl anim-pop" style="background:linear-gradient(180deg,#8457E6 0%,#6E3DD2 46%,#56269C 100%)">
+                <!-- radial burst behind title -->
+                <div class="absolute inset-0 rounded-[28px] overflow-hidden pointer-events-none">
+                  <div class="absolute left-1/2 top-10 -translate-x-1/2 w-[360px] h-[360px] opacity-30" style="background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.22) 0deg 5deg, transparent 5deg 13deg)"></div>
+                </div>
+                <!-- close -->
+                <button onclick="dismissPromptToday()" title="Dismiss for today" class="absolute top-3.5 left-3.5 w-7 h-7 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-white text-sm font-bold z-20">✕</button>
+                <!-- 3D duck mascot popping out -->
+                <img src="assets/mascot.png" alt="" class="absolute -top-14 right-2 w-32 h-32 object-contain z-20" style="filter:drop-shadow(0 10px 14px rgba(40,10,80,.45))" />
+                <div class="relative z-10 text-center">
+                  ${reminderTag}
+                  <h3 class="text-[22px] font-extrabold text-white bn leading-[1.2] px-1">চলো তোমার রেজাল্ট<br/>সেলিব্রেট করি!</h3>
+                  <p class="text-[12px] text-indigo-100 bn mt-2.5 leading-relaxed px-0.5">${state.studentName ? '<b class="text-white">' + state.studentName.split(' ')[0] + '</b>, ' : ''}তোমার স্কুলের ফাইনাল পরীক্ষার রেজাল্ট শেয়ার করো — তোমার নামে সাজানো সার্টিফিকেট আর পরের ক্লাসের প্রস্তুতিতে বিশেষ ছাড় অপেক্ষা করছে!</p>
+                  <div class="mt-4 space-y-2 text-left">
+                    <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/12 border border-white/15">
+                      <span class="text-lg leading-none">🎓</span><span class="text-[12px] font-bold text-white bn">তোমার নামে Shikho সার্টিফিকেট</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/12 border border-white/15">
+                      <span class="text-lg leading-none">🎁</span><span class="text-[12px] font-bold text-white bn">পরের ক্লাসের কোর্সে বিশেষ ছাড়</span>
+                    </div>
+                  </div>
+                  <button onclick="startResultFlow('home_prompt')" class="w-full mt-4 py-3.5 rounded-2xl bg-white text-[#56269C] font-extrabold text-sm bn shadow-lg active:scale-[.99] transition">রেজাল্ট শেয়ার করো</button>
+                  <button onclick="tapDoLater()" class="w-full mt-1 py-2 text-[11px] font-bold text-indigo-100 hover:text-white bn transition">পরে করবো</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S1b: INTRO MICRO-ANIMATION -------------------- */
+      if (state.currentScreen === 'S1b') {
+        vp.innerHTML = `
+          <div class="flex-1 bg-gradient-to-br from-[#1E1B4B] via-[#16205F] to-[#581C87] text-white flex flex-col items-center justify-between p-6 text-center">
+            <div class="w-full flex justify-end">
+              <button onclick="goToScreen('S2')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold bn">এড়িয়ে যাও →</button>
+            </div>
+            <div class="anim-pop space-y-3">
+              <div class="w-28 h-28 rounded-3xl bg-white/10 backdrop-blur flex items-center justify-center mx-auto border border-white/20 shadow-xl">
+                ${svgCertHandIllustration('w-24 h-24')}
+              </div>
+              <div class="inline-block px-3 py-0.5 rounded-full bg-pink-500/30 border border-pink-400/40 text-pink-200 text-[11px] font-bold bn">
+                কৃতি শিক্ষার্থী ২০২৬ ✨
+              </div>
+              <h2 class="text-lg font-extrabold bn leading-snug">তোমার সাফল্য উদযাপনের সময়!</h2>
+              <p class="text-xs text-indigo-200 bn px-3">তোমার সাফল্য উদযাপন করো — কয়েক সেকেন্ডেই তৈরি হবে তোমার নিজের সার্টিফিকেট</p>
+            </div>
+            <div class="w-full space-y-2">
+              <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                <div class="${state.simFlags.lowRamSkip ? 'w-1/3' : 'progress-bar-anim'} h-full bg-gradient-to-r from-pink-400 to-amber-300 rounded-full"></div>
+              </div>
+              ${state.simFlags.lowRamSkip ? `<button onclick="goToScreen('S2')" class="w-full py-2.5 rounded-xl bg-white text-[#16205F] font-bold text-xs bn">সরাসরি ফর্মে যাও →</button>` : `<div class="text-[10.5px] text-indigo-200 bn">ফর্ম লোড হচ্ছে...</div>`}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S2: DYNAMIC PROFILE & RANK FORM -------------------- */
+      if (state.currentScreen === 'S2') {
+        const showNameClass = state.profileMode === 'all_missing';
+        const showSchoolGender = state.profileMode === 'all_missing' || state.profileMode === 'partial';
+        const isHighSchool = ['c9_sci','c9_hum','c9_bus','c10_sci','c10_hum','c10_bus','c11_hsc28','c12_hsc27'].includes(state.segmentKey);
+
+        vp.innerHTML = `
+          <div class="flex-1 flex flex-col bg-white overflow-hidden">
+            <!-- Scrollable Form Content -->
+            <div class="flex-1 overflow-y-auto no-scrollbar">
+              <!-- Premium header with 3D mascot -->
+              <div class="relative px-4 pt-3 pb-6 rounded-b-[32px] text-center overflow-hidden" style="background:linear-gradient(180deg,#EDE8FF 0%,#F7F3FF 100%)">
+                <button onclick="goToScreen('S1')" class="absolute top-2.5 right-3.5 w-7 h-7 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-slate-600 font-bold text-sm shadow-sm z-10">✕</button>
+                <img src="assets/mascot.png" alt="" class="w-20 h-20 object-contain mx-auto" style="filter:drop-shadow(0 8px 10px rgba(80,40,140,.18))" />
+                <h2 class="text-[15px] font-extrabold text-[#2E1C66] bn leading-snug px-5 -mt-1">
+                  ${state.studentName ? state.studentName.split(' ')[0] + ', ' : ''}তোমার সার্টিফিকেটের জন্য কিছু তথ্য দরকার
+                </h2>
+                <p class="text-[11px] text-indigo-500 bn mt-0.5 px-4">মাত্র কয়েকটি তথ্য — তারপরই তৈরি হবে তোমার নিজের সার্টিফিকেট ✨</p>
+              </div>
+
+              <!-- Optional Profile Photo Picker -->
+              <div class="px-4 -mt-5 text-center">
+                <button onclick="setPhotoState(!state.hasPhoto)" class="relative w-16 h-16 rounded-full mx-auto border-4 border-white shadow-md overflow-hidden block group">
+                  ${svgStudentAvatar(state.hasPhoto ? 'photo' : 'avatar', state.gender)}
+                  <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#2E3B9E] text-white text-[10px] flex items-center justify-center border border-white">📷</span>
+                </button>
+                <div class="text-[11px] font-bold text-slate-700 bn mt-1">
+                  প্রোফাইল পিকচার <span class="text-slate-400 font-normal">(ঐচ্ছিক)</span>
+                </div>
+                <div class="text-[10px] text-slate-400 bn">
+                  ${state.hasPhoto ? 'এই ছবিটিই তোমার সার্টিফিকেটে থাকবে (ট্যাপ করে বদলাও)' : 'ছবি দেওয়া হয়নি — জেন্ডার অনুযায়ী অ্যাভাটার বসবে'}
+                </div>
+              </div>
+
+              <!-- Profile Completeness Pill Indicator -->
+              <div class="px-4 mt-2.5">
+                <div class="px-2.5 py-1.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between text-[10.5px]">
+                  <span class="font-semibold text-indigo-900">
+                    ${state.profileMode === 'complete' ? '⚡ প্রোফাইল সম্পূর্ণ — শুধু র‍্যাঙ্ক দাও' :
+                      state.profileMode === 'partial' ? '✨ আংশিক প্রোফাইল — শুধু বাকি তথ্যগুলো দাও' :
+                      '📝 নতুন প্রোফাইল — সার্টিফিকেটের সব তথ্য আবশ্যক (*)'}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Dynamic Form Fields -->
+              <div class="p-4 space-y-3">
+                ${showNameClass ? `
+                  <!-- নাম * -->
+                  <div>
+                    <label class="block text-xs font-bold text-slate-800 bn mb-1">নাম <span class="text-rose-500">*</span></label>
+                    <input type="text" value="${state.studentName}" oninput="state.studentName = this.value"
+                      placeholder="তোমার পূর্ণ নাম লেখো"
+                      class="w-full px-3 py-2 rounded-xl border ${state.formErrors.name ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200'} text-xs bn text-slate-900 focus:outline-none focus:border-[#2E3B9E]" />
+                    ${state.formErrors.name
+                      ? `<div class="text-[10.5px] text-rose-600 font-semibold bn mt-0.5">${state.formErrors.name}</div>`
+                      : `<div class="text-[10px] text-slate-400 bn mt-0.5">এই নামটি সার্টিফিকেটে দেওয়া হবে</div>`}
+                  </div>
+
+                  <!-- ক্লাস * -->
+                  <div>
+                    <label class="block text-xs font-bold text-slate-800 bn mb-1">ক্লাস <span class="text-rose-500">*</span></label>
+                    <select onchange="changeSegment(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bn font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#2E3B9E]">
+                      ${SEGMENTS.map(s => `<option value="${s.key}" ${s.key === state.segmentKey ? 'selected' : ''}>${s.bnClass} (${s.label})</option>`).join('')}
+                    </select>
+                    ${(isHighSchool || state.simFlags.showStreamSelector) ? `
+                      <div class="mt-1.5 flex items-center gap-1">
+                        ${['বিজ্ঞান','মানবিক','ব্যবসায় শিক্ষা'].map(st => `
+                          <button type="button" onclick="selectStreamPill('${st}')" class="flex-1 py-1 rounded-lg border text-[10.5px] font-bold bn ${state.selectedStream === st ? 'border-[#2E3B9E] bg-indigo-50 text-[#16205F]' : 'border-slate-200 text-slate-500'}">${st}</button>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
+                ${showSchoolGender ? `
+                  <!-- স্কুল * -->
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <label class="block text-xs font-bold text-slate-800 bn">স্কুল / কলেজ <span class="text-rose-500">*</span></label>
+                      ${state.simFlags.customSchoolMode ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">Custom School OK</span>` : ''}
+                    </div>
+                    <input type="text" value="${state.studentSchool}" oninput="state.studentSchool = this.value"
+                      placeholder="স্কুলের নাম লেখো বা সিলেক্ট করো"
+                      class="w-full px-3 py-2 rounded-xl border ${state.formErrors.school ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200'} text-xs bn text-slate-900 focus:outline-none focus:border-[#2E3B9E]" />
+                    ${state.formErrors.school ? `<div class="text-[10.5px] text-rose-600 font-semibold bn mt-0.5">${state.formErrors.school}</div>` : ''}
+                  </div>
+
+                  <!-- জেন্ডার * -->
+                  <div>
+                    <label class="block text-xs font-bold text-slate-800 bn mb-1">জেন্ডার <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" onclick="state.gender='male'; renderPhoneViewport();"
+                        class="py-2 px-3 rounded-xl border text-xs font-bold bn flex items-center justify-center gap-1.5 transition ${state.gender === 'male' ? 'border-[#2E3B9E] bg-indigo-50 text-[#16205F]' : 'border-slate-200 text-slate-600'}">
+                        <span>👦</span><span>ছেলে</span>
+                      </button>
+                      <button type="button" onclick="state.gender='female'; renderPhoneViewport();"
+                        class="py-2 px-3 rounded-xl border text-xs font-bold bn flex items-center justify-center gap-1.5 transition ${state.gender === 'female' ? 'border-[#E2008D] bg-pink-50 text-[#E2008D]' : 'border-slate-200 text-slate-600'}">
+                        <span>👧</span><span>মেয়ে</span>
+                      </button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- পজিশন / র‍্যাঙ্ক * (ALWAYS SHOWN) -->
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-bold text-slate-800 bn">পজিশন / র‍্যাঙ্ক <span class="text-rose-500">*</span></label>
+                    <span class="text-[10px] font-semibold text-slate-400">Final Result · 2026</span>
+                  </div>
+                  <input id="rankFieldInput" type="text" value="${state.rankInput}" oninput="state.rankInput = this.value"
+                    placeholder="যেমন: ১, ২ বা ৫"
+                    class="w-full px-3 py-2.5 rounded-xl border-2 ${state.formErrors.rank ? 'border-rose-400 bg-rose-50/40' : 'border-indigo-200 focus:border-[#2E3B9E]'} text-sm font-bold bn text-slate-900 focus:outline-none" />
+                  ${state.formErrors.rank
+                    ? `<div class="text-[10.5px] text-rose-600 font-bold bn mt-1">⚠ ${state.formErrors.rank}</div>`
+                    : `<div class="text-[10px] text-slate-400 bn mt-1">তোমার ক্লাসে তুমি কততম হয়েছো, সেটি লেখো</div>`}
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Submit CTA -->
+            <div class="p-3.5 bg-white border-t border-slate-100 shrink-0">
+              <button onclick="submitResultForm()" class="w-full py-3 rounded-xl bg-[#2E3B9E] hover:bg-[#3f4df0] text-white font-bold text-xs bn shadow-md shadow-indigo-500/20 transition">
+                এগিয়ে যাও
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S3: TOPPER CELEBRATION (RANK 1–3) -------------------- */
+      if (state.currentScreen === 'S3') {
+        const cName = state.studentName ? state.studentName.split(' ')[0] : 'বন্ধু';
+        const cRank = bnRankOrdinal(state.rankInt || 1) || (toBnDigits(state.rankInt) + 'তম স্থান');
+        vp.innerHTML = `
+          <div class="flex-1 relative flex flex-col justify-between overflow-hidden" style="background:linear-gradient(170deg,#4C1D95 0%,#6D28D9 44%,#B4267E 100%)">
+            <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)"></div>
+
+            <div class="relative px-4 pt-3 flex items-center justify-between z-10">
+              <button onclick="handleS3Back()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">←</button>
+              <div class="bg-white/15 rounded-lg px-2 py-1">${svgShikhoHeaderLogo()}</div>
+            </div>
+
+            <div class="relative px-5 text-center text-white z-10 anim-pop">
+              <img src="assets/mascot.png" alt="" class="w-40 h-40 object-contain mx-auto" style="filter:drop-shadow(0 12px 18px rgba(20,0,40,.42))" />
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold bn backdrop-blur-sm">🎉 ফাইনাল রেজাল্ট সেলিব্রেশন ২০২৬</div>
+              <h2 class="mt-3 text-[27px] font-extrabold bn leading-[1.08]">অভিনন্দন,<br/><span class="text-amber-300">${cName}!</span> 🎊</h2>
+              <p class="mt-2.5 text-[13px] text-indigo-50 bn leading-relaxed px-1">তুমি তোমার ক্লাসে <b class="text-white">${cRank}</b> অর্জন করেছো — আর তোমার এই সাফল্য আজ আমরা তোমার সাথেই সেলিব্রেট করছি! 💜</p>
+              <div class="mt-4 rounded-2xl bg-white/12 border border-white/15 backdrop-blur-sm p-3.5">
+                <p class="text-[12px] text-white bn leading-relaxed">${cName}, তোমার নামে তৈরি হচ্ছে একটি বিশেষ সার্টিফিকেট — শুধুই তোমার এই অর্জনের জন্য ✨</p>
+              </div>
+              ${state.simFlags.backGuardNotice ? `<div class="mt-2 px-3 py-1.5 rounded-xl bg-white/10 text-[10px] text-indigo-100 bn">Guard: back won't duplicate the rank mutation.</div>` : ''}
+            </div>
+
+            <div class="relative p-4 z-10 shrink-0">
+              <button onclick="goToScreen('S4a')" class="w-full py-3.5 rounded-2xl bg-white text-[#6D28D9] font-extrabold text-sm bn shadow-lg active:scale-[.99] transition">আমার সার্টিফিকেট দেখি →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S4a: MAKING CERTIFICATE MODAL -------------------- */
+      if (state.currentScreen === 'S4a') {
+        const isErr = !!state.simFlags.certGenError;
+        vp.innerHTML = `
+          <div class="flex-1 relative flex flex-col overflow-hidden">
+            ${renderShikhoHomeBase()}
+            <div class="absolute inset-0 bg-slate-900/55 flex items-center justify-center p-5 z-10">
+              <div class="bg-white rounded-3xl p-5 w-full shadow-2xl text-center anim-pop space-y-3">
+                ${svgCertHandIllustration('w-24 h-24')}
+                ${isErr ? `
+                  <h3 class="text-base font-extrabold text-rose-700 bn">সার্টিফিকেট তৈরিতে একটু সময় লাগছে</h3>
+                  <p class="text-xs text-slate-500 bn leading-relaxed">তোমার র‍্যাঙ্ক সংরক্ষিত হয়েছে! নিচের বাটনে ট্যাপ করে আবার চেষ্টা করো অথবা হোমে ফিরে যাও।</p>
+                  <div class="space-y-2 pt-1">
+                    <button onclick="state.simFlags.certGenError=false; goToScreen('S4b');" class="w-full py-2.5 rounded-xl bg-[#2E3B9E] text-white font-bold text-xs bn">আবার চেষ্টা করো ↻</button>
+                    <button onclick="returnHomeWithAsyncCert()" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs bn">হোমে ফিরে যাও</button>
+                  </div>
+                ` : `
+                  <h3 class="text-base font-extrabold text-slate-900 bn">তোমার সার্টিফিকেট তৈরি হচ্ছে...</h3>
+                  <p class="text-xs text-slate-500 bn leading-relaxed">
+                    কিছুক্ষণের মধ্যেই পেয়ে যাবে, চাইলে এখনই হোমে ফিরে যেতে পারো
+                  </p>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="${state.simFlags.pauseCertGen ? 'w-3/5' : 'progress-bar-anim'} h-full bg-[#2E3B9E] rounded-full"></div>
+                  </div>
+                  <div class="pt-1 space-y-1.5">
+                    <button onclick="returnHomeWithAsyncCert()" class="w-full py-2.5 rounded-xl bg-[#2E3B9E] text-white font-bold text-xs bn">
+                      হোমে ফিরে যাও
+                    </button>
+                    ${state.simFlags.pauseCertGen ? `
+                      <button onclick="goToScreen('S4b')" class="w-full py-2 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-[11px] bn">
+                        ✓ সার্টিফিকেট রেডি সিমুলেট করো →
+                      </button>
+                    ` : ''}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S4b: OFFICIAL CERTIFICATE MODAL -------------------- */
+      if (state.currentScreen === 'S4b') {
+        const certName = state.simFlags.longCertText
+          ? 'মোহাম্মদ আবদুল্লাহ আল-মামুন চৌধুরী'
+          : (state.studentName || 'সামিয়া ইসলাম');
+        const certSchool = state.simFlags.longCertText
+          ? 'গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল অ্যান্ড কলেজ, ঢাকা মহানগর'
+          : (state.studentSchool || 'ছুলিয়াপাড়া মাধ্যমিক বিদ্যালয়, রংপুর');
+
+        vp.innerHTML = `
+          <div class="flex-1 relative flex flex-col overflow-hidden">
+            ${renderShikhoHomeBase()}
+            <div class="absolute inset-0 bg-slate-900/60 flex items-center justify-center p-3.5 z-10">
+              <div class="bg-white rounded-3xl p-4 w-full shadow-2xl anim-pop relative">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="w-7"></div>
+                  <h3 class="text-sm font-extrabold text-slate-900 bn">তোমার সার্টিফিকেট</h3>
+                  <button onclick="routePostCertificate()" title="Close & Continue" class="w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 text-xs font-bold hover:bg-slate-100">✕</button>
+                </div>
+
+                <!-- High-Craft Certificate Artwork (Faithful to Figma 08_certificate.png) -->
+                <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-[#EEF2FF] via-[#4C3B99] to-[#0F0A2C] p-3.5 text-center relative shadow-inner">
+                  <!-- Top Row: কৃতি শিক্ষার্থী ২০২৬ + shikho -->
+                  <div class="flex items-start justify-between">
+                    <div class="text-left leading-none">
+                      <div class="text-xs font-extrabold text-[#1E3A8A] bn">কৃতি শিক্ষার্থী</div>
+                      <div class="text-[11px] font-extrabold text-[#E2008D] bn">২০২৬ <span class="inline-block w-5 h-[1.5px] bg-[#E2008D] align-middle"></span></div>
+                    </div>
+                    <div class="scale-90 origin-top-right">${svgShikhoHeaderLogo()}</div>
+                  </div>
+
+                  <!-- Gold Medal Ribbon + Student Photo / Gender Avatar -->
+                  <div class="relative -mt-3 mb-2 flex flex-col items-center">
+                    <div class="w-7 h-5 bg-gradient-to-b from-amber-400 to-amber-600" style="clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);"></div>
+                    <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-500 shadow-lg">
+                      <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                        ${svgStudentAvatar(state.hasPhoto ? 'photo' : 'avatar', state.gender)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Neon Magenta Glowing Plaque -->
+                  <div class="cert-plaque-glow mx-1 rounded-2xl border-2 border-[#F472B6] bg-[#240E5E]/85 backdrop-blur px-3 py-3 text-white space-y-0.5">
+                    <div class="${state.simFlags.longCertText ? 'text-xs' : 'text-sm'} font-extrabold bn leading-snug">${certName}</div>
+                    <div class="text-sm font-extrabold text-amber-300 bn">${bnRankOrdinal(state.rankInt || 1)}</div>
+                    <div class="text-[11px] font-semibold text-indigo-100 bn">${seg.bnClass}</div>
+                    <div class="text-[10px] text-indigo-200 bn leading-tight line-clamp-2">${certSchool}</div>
+                  </div>
+
+                  <!-- Footer Tagline -->
+                  <div class="mt-3 mb-0.5 text-xs font-extrabold text-amber-300 bn tracking-wide">
+                    Shikho’র সাথে আগামীর পথে!
+                  </div>
+                </div>
+
+                <!-- Share & Download Action Row -->
+                <div class="mt-3 flex items-center gap-2">
+                  <button onclick="openShareDrawer('S4b')" class="flex-1 py-2.5 rounded-xl bg-[#2E3B9E] hover:bg-[#3f4df0] text-white font-bold text-xs bn flex items-center justify-center gap-1.5 shadow-sm">
+                    <span>↗</span><span>শেয়ার</span>
+                  </button>
+                  <button onclick="downloadCertAction()" title="Download PNG" class="w-11 h-10 rounded-xl border border-[#2E3B9E] text-[#2E3B9E] hover:bg-indigo-50 flex items-center justify-center font-bold text-sm">
+                    ⬇
+                  </button>
+                </div>
+
+                <!-- Post-Certificate Next Step Continuation -->
+                <button onclick="routePostCertificate()" class="mt-2 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs bn flex items-center justify-center gap-1.5 transition">
+                  <span>${state.enrolled ? 'পরের বছরের কোর্স দেখো' : `${seg.toBn}-এর প্রস্তুতি দেখো`}</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S5a: পরে করবো DATE PICKER -------------------- */
+      if (state.currentScreen === 'S5a') {
+        // December 2026 starts on Tuesday (index 2: S M T W T F S)
+        const blanks = [null, null];
+        const days = Array.from({ length: 31 }, (_, i) => i + 1);
+        const cells = blanks.concat(days);
+        const weekdayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        const chosenWday = weekdayNames[(2 + state.reminderDay - 1) % 7];
+
+        vp.innerHTML = `
+          <div class="flex-1 relative flex flex-col overflow-hidden">
+            ${renderShikhoHomeBase()}
+            <div class="absolute inset-0 bg-slate-900/55 flex items-center justify-center p-3.5 z-10">
+              <div class="bg-white rounded-3xl p-4 w-full shadow-2xl anim-pop">
+                <div class="flex justify-end">
+                  <button onclick="goToScreen('S1')" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+                </div>
+                <div class="text-center px-2 -mt-1">
+                  <h3 class="text-base font-extrabold text-slate-900 bn">তুমি কবে রেজাল্ট পাবে?</h3>
+                  <p class="text-[11px] text-slate-500 bn mt-0.5 leading-snug">
+                    রিমাইন্ডার পেতে তারিখ সিলেক্ট করো, সেদিন আমরা তোমাকে মনে করিয়ে দিবো!
+                  </p>
+                </div>
+
+                <!-- Selected Date Display -->
+                <div class="mt-3 pb-2.5 border-b border-slate-200 flex items-center justify-between px-1">
+                  <div class="text-lg font-bold text-slate-900">${chosenWday}, Dec ${state.reminderDay}</div>
+                  <span class="text-slate-400 text-sm">✎</span>
+                </div>
+
+                <!-- Month Header -->
+                <div class="py-2 flex items-center justify-between text-xs font-semibold text-slate-600 px-1">
+                  <span>December 2026 ▾</span>
+                  <div class="flex items-center gap-3 text-slate-400"><span>‹</span><span>›</span></div>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="grid grid-cols-7 gap-y-1 text-center text-[11px] mb-2">
+                  ${['S','M','T','W','T','F','S'].map(d => `<div class="text-slate-400 font-bold py-1">${d}</div>`).join('')}
+                  ${cells.map(d => {
+                    if (!d) return `<div></div>`;
+                    const isPast = d < 9;
+                    const isToday = d === 9;
+                    const isSelected = d === state.reminderDay;
+                    if (isPast) {
+                      return `<button disabled class="w-8 h-8 mx-auto rounded-full text-slate-300 line-through cursor-not-allowed text-[11px] ${state.simFlags.highlightPastDisabled ? 'bg-rose-50/70 text-rose-300' : ''}">${d}</button>`;
+                    }
+                    return `<button onclick="selectReminderDay(${d})" class="w-8 h-8 mx-auto rounded-full text-[11px] font-bold transition ${
+                      isSelected ? 'bg-[#2E3B9E] text-white shadow-sm' :
+                      isToday ? 'border border-[#2E3B9E] text-[#2E3B9E]' :
+                      'text-slate-700 hover:bg-indigo-50'
+                    }">${d}</button>`;
+                  }).join('')}
+                </div>
+
+                ${state.reminderDay === 9 ? `
+                  <div class="mb-2 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[10.5px] text-amber-900 bn font-semibold text-center">
+                    💡 আজই রেজাল্ট পেলে সন্ধ্যা ৭টায় মনে করিয়ে দিবো (অথবা এখনই জমা দিতে পারো)!
+                  </div>
+                ` : ''}
+
+                <button onclick="saveReminderDate()" class="w-full py-2.5 rounded-xl bg-[#2E3B9E] hover:bg-[#3f4df0] text-white font-bold text-xs bn shadow-sm">
+                  সেভ করো
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S5b: REMINDER SET / WAITING MODAL -------------------- */
+      if (state.currentScreen === 'S5b') {
+        vp.innerHTML = `
+          <div class="flex-1 relative flex flex-col overflow-hidden">
+            ${renderShikhoHomeBase()}
+            <div class="absolute inset-0 bg-slate-900/55 flex items-center justify-center p-4 z-10">
+              <div class="bg-white rounded-3xl p-5 w-full shadow-2xl text-center anim-pop space-y-3">
+                ${svgCertHandIllustration('w-24 h-24')}
+                <h3 class="text-base font-extrabold text-slate-900 bn">তোমার ফলাফলের অপেক্ষায় আছি</h3>
+
+                <!-- Editable Date Pill -->
+                <div class="flex items-center justify-center gap-2">
+                  <div class="px-3 py-1.5 rounded-xl bg-indigo-50 text-[#2E3B9E] text-xs font-bold bn inline-flex items-center gap-1.5">
+                    <span>📅</span>
+                    <span>${toBnDigits(state.reminderDay)} ডিসেম্বর, ২০২৬</span>
+                  </div>
+                  <button onclick="goToScreen('S5a')" title="Edit reminder date" class="w-8 h-8 rounded-xl ${state.simFlags.editDateHighlight ? 'bg-amber-200 ring-2 ring-amber-500' : 'bg-slate-100 hover:bg-slate-200'} text-slate-700 flex items-center justify-center text-sm">
+                    ✎
+                  </button>
+                </div>
+
+                <p class="text-xs text-slate-500 bn leading-relaxed px-1">
+                  নির্ধারিত দিনে পরীক্ষার ফলাফল জমা দাও আর পেয়ে যাও তোমার সার্টিফিকেট
+                </p>
+
+                <button onclick="finishWaitingToHome()" class="w-full py-2.5 rounded-xl bg-[#2E3B9E] hover:bg-[#3f4df0] text-white font-bold text-xs bn shadow-sm">
+                  ঠিক আছে
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S6: REDESIGNED NEXT-COURSE SCREEN -------------------- */
+      if (state.currentScreen === 'S6') {
+        if (state.simFlags.unmappedFallback) {
+          vp.innerHTML = `
+            <div class="flex-1 flex flex-col items-center justify-center p-6 text-center bg-slate-50 space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">🛡️</div>
+              <h3 class="text-sm font-extrabold text-slate-900">Unmapped / Unpublished Course Guard</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                When <code>mappedCourse == null</code> in remote config, the app automatically skips S6 straight to S1 Home so the student never sees an empty state.
+              </p>
+              <button onclick="state.simFlags={}; state.activeCC=null; updateCCBanner(); goToScreen('S1');" class="px-4 py-2.5 rounded-xl bg-[#2E3B9E] text-white text-xs font-bold bn">হোমে ফিরে যাও →</button>
+            </div>
+          `;
+          return;
+        }
+
+        const c8CourseTitle = state.segmentKey === 'c8'
+          ? `ক্লাস ৯ - SSC '29 (${state.c8Stream})`
+          : seg.nextCourseBn;
+        const noDisc = !!state.simFlags.noDiscountMode;
+        const displayPrice = noDisc ? seg.oldPrice : seg.price;
+
+        vp.innerHTML = `
+          <div class="flex-1 flex flex-col bg-[#F8FAFC] overflow-hidden">
+            <!-- Top App Bar -->
+            <div class="bg-white px-4 py-2.5 flex items-center justify-between border-b border-slate-100 shrink-0">
+              ${svgShikhoHeaderLogo()}
+              <button onclick="skipNextCourseToHome()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold text-slate-500 hover:text-slate-800 bn">
+                পরে দেখবো ✕
+              </button>
+            </div>
+
+            <!-- Scrollable Persuasive Body -->
+            <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3.5">
+              ${(state.segmentKey === 'c8' || state.simFlags.c8StreamToggle) ? `
+                <!-- Class 8 -> 9 Stream Switcher -->
+                <div class="bg-white p-1.5 rounded-xl border border-slate-200 flex items-center gap-1 anim-pop">
+                  ${['বিজ্ঞান','মানবিক','কমন'].map(st => `
+                    <button onclick="state.c8Stream='${st}'; renderPhoneViewport();" class="flex-1 py-1 rounded-lg text-[11px] font-bold bn ${state.c8Stream === st ? 'bg-[#16205F] text-white' : 'text-slate-600'}">${st}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Immersive achievement → next-chapter hero -->
+              <div class="relative rounded-[26px] overflow-hidden anim-pop shadow-xl shadow-indigo-900/15">
+                <div class="absolute inset-0" style="background:linear-gradient(135deg,#0A1958 0%,#1C2A7A 52%,#3C1A5B 100%)"></div>
+                <div class="absolute -top-12 -right-10 w-44 h-44 rounded-full blur-3xl" style="background:rgba(226,0,141,0.35)"></div>
+                <div class="absolute -bottom-14 -left-10 w-44 h-44 rounded-full blur-3xl" style="background:rgba(79,93,255,0.35)"></div>
+                <div class="relative p-5 text-white">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10.5px] font-bold bn backdrop-blur-sm">🎓 ${seg.fromBn} সম্পন্ন</div>
+                  <h2 class="mt-3 text-[21px] leading-[1.18] font-extrabold bn">তুমি ${seg.fromBn} <span class="text-amber-300">জয় করেছো।</span><br/>এবার ${seg.toBn}-এর পালা।</h2>
+                  <p class="mt-1.5 text-[11.5px] text-indigo-100/90 bn">${state.studentName ? state.studentName.split(' ')[0] + ', ' : ''}তোমার পরের অধ্যায় প্রস্তুত — প্রথম দিন থেকেই এগিয়ে থাকো।</p>
+                  <div class="mt-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm p-3.5">
+                    <div class="text-[10px] font-bold text-amber-300 tracking-wide bn">তোমার জন্য বাছাই করা কোর্স</div>
+                    <div class="mt-1 text-[15px] font-extrabold bn leading-snug">${c8CourseTitle}</div>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-indigo-50 bn">
+                      <span class="inline-flex items-center gap-1">🎬 <strong>${seg.totalVideos}+</strong> অ্যানিমেটেড লেসন</span>
+                      <span class="inline-flex items-center gap-1">📡 লাইভ ক্লাস</span>
+                      <span class="inline-flex items-center gap-1">📝 মডেল টেস্ট</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Conversion Footer -->
+            <div class="p-3.5 bg-white border-t border-slate-200 shrink-0">
+              <div class="flex items-end justify-between mb-2.5 px-0.5">
+                <div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xl font-extrabold text-[#16205F] bn">${displayPrice}</span>
+                    ${!noDisc ? `<span class="text-xs text-slate-400 line-through bn">${seg.oldPrice}</span>` : ''}
+                  </div>
+                  <div class="text-[10px] text-slate-400 bn">সম্পূর্ণ বছরের ফি · সহজ কিস্তিতে</div>
+                </div>
+                ${!noDisc ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10.5px] font-extrabold bn">${seg.discount}</span>` : ''}
+              </div>
+              <button onclick="tapEnrollNextCourse()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#E2008D] to-[#F0469B] text-white font-extrabold text-sm bn shadow-lg shadow-pink-500/25 active:scale-[.99] transition">
+                আমার যাত্রা চালিয়ে যাই →
+              </button>
+              <button onclick="skipNextCourseToHome()" class="w-full py-2 mt-0.5 rounded-lg text-slate-400 hover:text-slate-700 font-semibold text-[11px] bn">
+                এখন না, পরে দেখবো
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S6b: EXISTING COURSE DETAILS -> NATIVE PAY -------------------- */
+      if (state.currentScreen === 'S6b') {
+        vp.innerHTML = `
+          <div class="flex-1 flex flex-col bg-[#F8FAFC] overflow-hidden">
+            <!-- Native Course Details Top Bar -->
+            <div class="bg-white px-3.5 py-2.5 flex items-center justify-between border-b border-slate-200 shrink-0">
+              <div class="flex items-center gap-2">
+                <button onclick="goToScreen('S6')" class="w-7 h-7 rounded-full hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700">←</button>
+                <span class="text-xs font-extrabold text-slate-900 bn">কোর্স ডিটেইলস</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[9.5px] text-slate-500">src=result_celebration</span>
+            </div>
+
+            <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3">
+              ${state.simFlags.paymentCancelledState ? `
+                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-[11px] bn font-semibold">
+                  ⚠ পেমেন্ট সম্পন্ন হয়নি বা বাতিল করা হয়েছে। নিচের বাটন থেকে আবার চেষ্টা করতে পারো।
+                </div>
+              ` : ''}
+
+              <!-- Trailer Preview Card -->
+              <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#1E1B4B] to-[#16205F] p-4 text-white relative">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-pink-500/30 border border-pink-300/30 font-bold">TRAILER PREVIEW</span>
+                  <span class="font-mono text-[10px] opacity-75">${seg.nextCourseId}</span>
+                </div>
+                <div class="my-3 flex items-center justify-center">
+                  <div class="w-11 h-11 rounded-full bg-white/20 backdrop-blur border border-white/40 flex items-center justify-center text-base">▶</div>
+                </div>
+                <div class="text-xs font-extrabold bn">${seg.nextCourseBn}</div>
+              </div>
+
+              <!-- Native Syllabus Tabs -->
+              <div class="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-xl text-[11px] font-bold bn text-center">
+                <div class="py-1 rounded-lg bg-white text-[#16205F] shadow-sm">সিলেবাস</div>
+                <div class="py-1 text-slate-500">শিক্ষকবৃন্দ</div>
+                <div class="py-1 text-slate-500">রুটিন</div>
+              </div>
+
+              <!-- Included Features -->
+              <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2 text-xs bn text-slate-700">
+                <div class="font-bold text-slate-900">এই কোর্সে যা যা থাকছে:</div>
+                <div class="flex justify-between"><span>✓ অ্যানিমেটেড ভিডিও লেসন</span><strong>${seg.totalVideos}</strong></div>
+                <div class="flex justify-between"><span>✓ লাইভ ক্লাস ও রেকর্ডিং</span><strong>আনলিমিটেড</strong></div>
+                <div class="flex justify-between"><span>✓ মডেল টেস্ট ও সলভ শীট</span><strong>সাপ্তাহিক</strong></div>
+              </div>
+
+              <!-- Native Payment Gateways Preview -->
+              <div class="bg-white rounded-2xl p-3 border border-slate-200">
+                <div class="text-[10.5px] font-bold text-slate-500 bn mb-2">বিদ্যমান পেমেন্ট গেটওয়ে (Native Checkout):</div>
+                <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-extrabold">
+                  <div class="py-1.5 rounded-lg bg-pink-50 text-pink-700 border border-pink-200">bKash</div>
+                  <div class="py-1.5 rounded-lg bg-orange-50 text-orange-700 border border-orange-200">Nagad</div>
+                  <div class="py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">VISA / Card</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Native Sticky Checkout Bar -->
+            <div class="p-3.5 bg-white border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
+              <div>
+                <div class="text-base font-extrabold text-slate-900 bn leading-none">${seg.price}</div>
+                <div class="text-[10px] text-slate-400 line-through bn">${seg.oldPrice}</div>
+              </div>
+              <button onclick="completeSimulatedPayment()" class="flex-1 py-3 rounded-xl bg-[#E2008D] hover:bg-[#b51f7a] text-white font-bold text-xs bn shadow-md transition">
+                কোর্সটি কিনে ফেলো →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* -------------------- S7: ALREADY ENROLLED (RETENTION & ADVOCACY) -------------------- */
+      if (state.currentScreen === 'S7') {
+        vp.innerHTML = `
+          <div class="flex-1 flex flex-col bg-[#0A1958] overflow-y-auto no-scrollbar relative">
+            <div class="absolute -top-10 right-0 w-48 h-48 rounded-full bg-[#E2008D]/25 blur-3xl pointer-events-none"></div>
+            <div class="absolute top-28 -left-12 w-44 h-44 rounded-full bg-[#4F5DFF]/30 blur-3xl pointer-events-none"></div>
+
+            <!-- Header -->
+            <div class="relative px-4 py-3 flex items-center justify-between shrink-0">
+              <div class="bg-white rounded-lg px-2 py-1 inline-flex">${svgShikhoHeaderLogo()}</div>
+              <button onclick="returnHomeWithAsyncCert()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold text-sm">✕</button>
+            </div>
+
+            <!-- Premium "see you in class" body -->
+            <div class="relative flex-1 px-5 pt-1 pb-3 text-center text-white anim-pop">
+              <div class="text-5xl leading-none">🎉</div>
+              <div class="mt-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-[11px] font-bold bn">
+                ✓ তোমার সিট রিজার্ভড${state.simFlags.bundleMatch ? ' · বান্ডেল প্যাক' : ''}
+              </div>
+              <h2 class="mt-3 text-[23px] font-extrabold bn leading-[1.15]">দেখা হবে <span class="text-amber-300">${seg.toBn}</span>-এ! 🎓</h2>
+              <p class="mt-2 text-[12px] text-indigo-100/90 bn leading-relaxed px-1">
+                ${state.studentName ? state.studentName.split(' ')[0] + ', ' : ''}তুমি তো পরের অধ্যায়ের জন্য আগেই প্রস্তুত 💙 আগামী বছরটা আমরা একসাথেই দারুণ করে তুলবো।
+              </p>
+
+              <!-- Owned course plaque -->
+              <div class="mt-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm p-4 text-left">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-amber-300 bn">তোমার কোর্স</span>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-300">● চালু আছে</span>
+                </div>
+                <div class="mt-1 text-[15px] font-extrabold bn">${seg.nextCourseBn}</div>
+                <div class="mt-1 text-[11px] text-indigo-100 bn">লাইভ ক্লাস · ${seg.totalVideos} অ্যানিমেটেড লেসন · মডেল টেস্ট</div>
+                ${state.simFlags.upcomingBatchNotice ? `
+                  <div class="mt-2 pt-2 border-t border-white/10 text-[10.5px] font-semibold text-amber-200 bn">
+                    📅 লাইভ ব্যাচ শুরু ১ জানুয়ারি ২০২৭ — অ্যানিমেটেড লেসন এখনই দেখো!
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="relative p-4 pt-1 space-y-2 shrink-0">
+              <button onclick="openOwnedCourseDashboard()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#E2008D] to-[#F0469B] text-white font-extrabold text-sm bn shadow-lg shadow-pink-500/25 active:scale-[.99] transition">
+                এখনই শেখা শুরু করো →
+              </button>
+              <button onclick="openShareDrawer('S7')" class="w-full py-2.5 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/15 font-bold text-xs bn transition flex items-center justify-center gap-1.5">
+                <span>↗</span><span>সার্টিফিকেট শেয়ার করো</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       9. PROTOTYPE USER INTERACTION HANDLERS
+    --------------------------------------------------------------------- */
+    function startResultFlow(entryPoint) {
+      logEvent('result_prompt_started', { entry_point: entryPoint });
+      state.simFlags.homeSubstate = null;
+      goToScreen('S1b');
+    }
+
+    function dismissPromptToday() {
+      logEvent('result_prompt_later', { action: 'close_icon' });
+      state.simFlags.homeSubstate = 'dismissed_today';
+      renderPhoneViewport();
+      showPhoneToast('আজকের জন্য রিমাইন্ডার বন্ধ করা হয়েছে (Max 1/day)');
+    }
+
+    function tapDoLater() {
+      logEvent('result_prompt_later', { action: 'date_flow' });
+      goToScreen('S5a');
+    }
+
+    function selectStreamPill(st) {
+      state.selectedStream = st;
+      if (state.segmentKey.startsWith('c9_')) {
+        state.segmentKey = st === 'মানবিক' ? 'c9_hum' : st === 'ব্যবসায় শিক্ষা' ? 'c9_bus' : 'c9_sci';
+      } else if (state.segmentKey.startsWith('c10_')) {
+        state.segmentKey = st === 'মানবিক' ? 'c10_hum' : st === 'ব্যবসায় শিক্ষা' ? 'c10_bus' : 'c10_sci';
+      }
+      syncSimulatorControls();
+      renderPhoneViewport();
+    }
+
+    function quickSetRank(val) {
+      state.rankInput = val;
+      state.formErrors = {};
+      renderPhoneViewport();
+    }
+
+    function submitResultForm() {
+      const errors = {};
+      const showNameClass = state.profileMode === 'all_missing';
+      const showSchoolGender = state.profileMode === 'all_missing' || state.profileMode === 'partial';
+
+      if (showNameClass && !String(state.studentName || '').trim()) {
+        errors.name = 'সার্টিফিকেটের জন্য তোমার নাম দেওয়া আবশ্যক';
+      }
+      if (showSchoolGender && !String(state.studentSchool || '').trim()) {
+        errors.school = 'তোমার স্কুলের নাম দেওয়া আবশ্যক';
+      }
+
+      const parsedRank = parseRankToInt(state.rankInput);
+      if (isNaN(parsedRank) || parsedRank < 1 || parsedRank > 999) {
+        errors.rank = 'সঠিক র‍্যাঙ্ক দাও (১ বা তার বেশি সংখ্যা)';
+      }
+
+      if (Object.keys(errors).length > 0) {
+        state.formErrors = errors;
+        renderPhoneViewport();
+        return;
+      }
+
+      state.formErrors = {};
+      state.rankInt = parsedRank;
+
+      const fieldsAsked = ['class_rank'];
+      if (showNameClass) fieldsAsked.unshift('name', 'class');
+      if (showSchoolGender) fieldsAsked.splice(fieldsAsked.length - 1, 0, 'school', 'gender');
+
+      logEvent('result_info_submitted', {
+        rank: state.rankInt,
+        exam: 'Final Result',
+        exam_year: 2026,
+        is_topper: state.rankInt <= 3,
+        has_photo: state.hasPhoto,
+        fields_asked: fieldsAsked
+      });
+
+      // Every student is celebrated the same way — no topper vs regular split
+      goToScreen('S3');
+    }
+
+    function handleS3Back() {
+      if (state.simFlags.backGuardNotice) {
+        showPhoneToast('র‍্যাঙ্ক ইতোমধ্যে সাবমিট হয়েছে — সার্টিফিকেটে নেওয়া হচ্ছে');
+        goToScreen('S4a');
+      } else {
+        goToScreen('S2');
+      }
+    }
+
+    function returnHomeWithAsyncCert() {
+      state.simFlags.homeSubstate = 'cert_ready';
+      goToScreen('S1', true);
+      showPhoneToast('হোমে সার্টিফিকেট ব্যানার যুক্ত হয়েছে');
+    }
+
+    function downloadCertAction() {
+      logEvent('certificate_shared', { channel: 'download_gallery', source_screen: 'S4b', rank: state.rankInt });
+      if (state.simFlags.storageFallbackToast) {
+        showPhoneToast('MediaStore Scoped Storage-এ সেভ হয়েছে (No permission crash)');
+      } else {
+        showPhoneToast('সার্টিফিকেট গ্যালারিতে সেভ হয়েছে ✓');
+      }
+    }
+
+    function routePostCertificate() {
+      if (state.enrolled) {
+        goToScreen('S7');
+      } else {
+        goToScreen('S6');
+      }
+    }
+
+    function selectReminderDay(day) {
+      state.reminderDay = day;
+      renderPhoneViewport();
+    }
+
+    function saveReminderDate() {
+      const iso = `2026-12-${String(state.reminderDay).padStart(2, '0')}`;
+      logEvent('reminder_date_set', { reminder_date: iso, days_from_today: state.reminderDay - 9 });
+      goToScreen('S5b');
+    }
+
+    function finishWaitingToHome() {
+      state.simFlags.homeSubstate = 'waiting_banner';
+      goToScreen('S1', true);
+      showPhoneToast(`১৭ ডিসেম্বর রিমাইন্ডার সেট হয়েছে`);
+    }
+
+    function tapEnrollNextCourse() {
+      const seg = getSegment();
+      logEvent('next_course_tapped', { course_id: seg.nextCourseId, price: seg.price, source: 'result_celebration' });
+      goToScreen('S6b');
+    }
+
+    function skipNextCourseToHome() {
+      state.simFlags.homeSubstate = 'cert_ready';
+      goToScreen('S1', true);
+      showPhoneToast('হোম স্ক্রিনে কোর্স ও সার্টিফিকেট শর্টকাট সংরক্ষিত আছে');
+    }
+
+    function completeSimulatedPayment() {
+      const seg = getSegment();
+      state.enrolled = true;
+      state.simFlags.paymentCancelledState = false;
+      syncSimulatorControls();
+      logEvent('course_payment_completed', {
+        course_id: seg.nextCourseId,
+        price: seg.price,
+        source: 'result_celebration'
+      });
+      showPhoneToast('পেমেন্ট সফল হয়েছে! পরের ক্লাসের কোর্সে স্বাগতম 🎉');
+      goToScreen('S7');
+    }
+
+    function openOwnedCourseDashboard() {
+      const seg = getSegment();
+      logEvent('already_enrolled_cta', {
+        course_id: seg.nextCourseId,
+        action: 'go_to_course'
+      });
+      showPhoneToast(`"${seg.nextCourseBn}" ড্যাশবোর্ড ওপেন হচ্ছে...`);
+    }
+
+    /* ---------------------------------------------------------------------
+       10. PRESETS & LIVE STUDENT SIMULATOR CONTROLS
+    --------------------------------------------------------------------- */
+    function applyPreset(presetKey) {
+      state.preset = presetKey;
+      state.activeCC = null;
+      state.simFlags = {};
+      state.formErrors = {};
+      updateCCBanner();
+
+      if (presetKey === 'topper') {
+        state.profileMode = 'all_missing';
+        state.segmentKey = 'c9_sci';
+        state.hasPhoto = true;
+        state.enrolled = false;
+        state.studentName = 'সামিয়া ইসলাম';
+        state.studentSchool = 'ছুলিয়াপাড়া মাধ্যমিক বিদ্যালয়, রংপুর';
+        state.gender = 'female';
+        state.rankInput = '১';
+        state.rankInt = 1;
+        syncSimulatorControls();
+        highlightPresetButton(presetKey);
+        goToScreen('S1');
+      } else if (presetKey === 'regular') {
+        state.profileMode = 'partial';
+        state.segmentKey = 'c9_sci';
+        state.hasPhoto = false;
+        state.enrolled = false;
+        state.studentName = 'রাফি আহমেদ';
+        state.studentSchool = 'জিলা স্কুল, রাজশাহী';
+        state.gender = 'male';
+        state.rankInput = '৫';
+        state.rankInt = 5;
+        syncSimulatorControls();
+        highlightPresetButton(presetKey);
+        goToScreen('S2');
+      } else if (presetKey === 'enrolled') {
+        state.profileMode = 'all_missing';
+        state.segmentKey = 'c9_sci';
+        state.hasPhoto = true;
+        state.enrolled = true;
+        state.studentName = 'সামিয়া ইসলাম';
+        state.studentSchool = 'ছুলিয়াপাড়া মাধ্যমিক বিদ্যালয়, রংপুর';
+        state.gender = 'female';
+        state.rankInput = '২';
+        state.rankInt = 2;
+        syncSimulatorControls();
+        highlightPresetButton(presetKey);
+        goToScreen('S3');
+      } else if (presetKey === 'later') {
+        state.profileMode = 'all_missing';
+        state.reminderDay = 17;
+        state.enrolled = false;
+        syncSimulatorControls();
+        highlightPresetButton(presetKey);
+        goToScreen('S5a');
+      } else if (presetKey === 'fast') {
+        state.profileMode = 'complete';
+        state.segmentKey = 'c10_sci';
+        state.hasPhoto = true;
+        state.enrolled = false;
+        state.studentName = 'নুসরাত জাহান';
+        state.studentSchool = 'ভিকারুননিসা নূন স্কুল অ্যান্ড কলেজ';
+        state.gender = 'female';
+        state.rankInput = '৪';
+        state.rankInt = 4;
+        syncSimulatorControls();
+        highlightPresetButton(presetKey);
+        goToScreen('S2');
+      }
+    }
+
+    function highlightPresetButton(activeKey) {
+      ['topper', 'regular', 'enrolled', 'later', 'fast'].forEach(k => {
+        const btn = document.getElementById('preset-' + k);
+        if (!btn) return;
+        if (k === activeKey) {
+          btn.className = 'w-full text-left px-3 py-2 rounded-xl border text-xs transition flex items-start gap-2.5 border-indigo-500 bg-indigo-50/70 shadow-sm';
+        } else {
+          btn.className = 'w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-xs transition flex items-start gap-2.5 bg-white';
+        }
+      });
+    }
+
+    function setProfileMode(mode) {
+      state.profileMode = mode;
+      state.formErrors = {};
+      syncSimulatorControls();
+      if (state.currentScreen !== 'S2') {
+        goToScreen('S2');
+      } else {
+        renderPhoneViewport();
+      }
+    }
+
+    function changeSegment(segKey) {
+      state.segmentKey = segKey;
+      syncSimulatorControls();
+      renderPhoneViewport();
+      renderRightSpecPanel();
+    }
+
+    function setPhotoState(hasPhoto) {
+      state.hasPhoto = !!hasPhoto;
+      syncSimulatorControls();
+      renderPhoneViewport();
+    }
+
+    function setEnrollment(isEnrolled) {
+      state.enrolled = !!isEnrolled;
+      syncSimulatorControls();
+      if (state.currentScreen === 'S6' && state.enrolled) {
+        goToScreen('S7');
+      } else if (state.currentScreen === 'S7' && !state.enrolled) {
+        goToScreen('S6');
+      } else {
+        renderPhoneViewport();
+      }
+    }
+
+    function syncSimulatorControls() {
+      // Profile completeness buttons
+      ['all_missing', 'partial', 'complete'].forEach(m => {
+        const el = document.getElementById('pm-' + m);
+        if (!el) return;
+        el.className = m === state.profileMode
+          ? 'py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition font-bold'
+          : 'py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      });
+
+      // Segment dropdown
+      const sel = document.getElementById('segmentSelect');
+      if (sel && sel.value !== state.segmentKey) {
+        sel.value = state.segmentKey;
+      }
+
+      // Photo buttons
+      const phYes = document.getElementById('ph-yes');
+      const phNo = document.getElementById('ph-no');
+      if (phYes && phNo) {
+        phYes.className = state.hasPhoto
+          ? 'py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition font-bold'
+          : 'py-1.5 rounded-lg text-slate-600 transition';
+        phNo.className = !state.hasPhoto
+          ? 'py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition font-bold'
+          : 'py-1.5 rounded-lg text-slate-600 transition';
+      }
+
+      // Enrollment buttons
+      const enNo = document.getElementById('en-no');
+      const enYes = document.getElementById('en-yes');
+      if (enNo && enYes) {
+        enNo.className = !state.enrolled
+          ? 'py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm transition font-bold'
+          : 'py-1.5 rounded-lg text-slate-600 transition';
+        enYes.className = state.enrolled
+          ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm transition font-bold'
+          : 'py-1.5 rounded-lg text-slate-600 transition';
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       11. INTERACTIVE CORNER CASE ACTIVATOR & RIGHT SPEC PANEL
+    --------------------------------------------------------------------- */
+    function activateCornerCase(ccId) {
+      const cc = CORNER_CASES.find(c => c.id === ccId);
+      if (!cc) return;
+
+      // Switch to Tab 1 if activated from Tab 3 Matrix
+      if (state.activeWorkspaceTab !== 'prototype') {
+        switchWorkspaceTab('prototype');
+      }
+
+      state.activeCC = cc;
+      state.simFlags = Object.assign({}, cc.sim);
+      state.formErrors = {};
+
+      // Apply state mutations defined in cc.sim
+      if (cc.sim.profileMode) state.profileMode = cc.sim.profileMode;
+      if (typeof cc.sim.hasPhoto === 'boolean') state.hasPhoto = cc.sim.hasPhoto;
+      if (typeof cc.sim.enrolled === 'boolean') state.enrolled = cc.sim.enrolled;
+      if (cc.sim.gender) {
+        state.gender = cc.sim.gender;
+        if (cc.sim.gender === 'male') state.studentName = 'তানভীর আহমেদ';
+      }
+      if (cc.sim.segmentKey) state.segmentKey = cc.sim.segmentKey;
+      if (cc.sim.reminderDay) state.reminderDay = cc.sim.reminderDay;
+      if (cc.sim.rank) {
+        state.rankInt = cc.sim.rank;
+        state.rankInput = toBnDigits(cc.sim.rank);
+      }
+      if (cc.sim.testRankInput !== undefined) {
+        state.rankInput = cc.sim.testRankInput;
+      }
+      if (cc.sim.customSchoolMode) {
+        state.profileMode = 'all_missing';
+        state.studentSchool = 'চর রাজিবপুর ইউনিয়ন উচ্চ বিদ্যালয়, কুড়িগ্রাম';
+      }
+
+      syncSimulatorControls();
+      updateCCBanner();
+      goToScreen(cc.screen, true);
+
+      // Post-navigation validation error simulations on S2
+      if (cc.sim.triggerEmptyError) {
+        state.studentName = '';
+        state.studentSchool = '';
+        state.rankInput = '';
+        state.formErrors = {
+          name: 'সার্টিফিকেটের জন্য তোমার নাম দেওয়া আবশ্যক',
+          school: 'তোমার স্কুলের নাম দেওয়া আবশ্যক',
+          rank: 'সঠিক র‍্যাঙ্ক দাও (১ বা তার বেশি সংখ্যা)'
+        };
+        renderPhoneViewport();
+      } else if (cc.sim.triggerRankError) {
+        state.formErrors = {
+          rank: 'সঠিক র‍্যাঙ্ক দাও (১ বা তার বেশি সংখ্যা)'
+        };
+        renderPhoneViewport();
+      } else if (cc.id === 'CC-2.6') {
+        showPhoneToast("বাংলা সংখ্যা '২' স্বয়ংক্রিয়ভাবে Rank 2 হিসেবে গৃহীত ✓");
+      } else if (cc.id === 'CC-4b.3') {
+        showPhoneToast('⬇ ডাউনলোড বাটনে ট্যাপ করে Scoped Storage টেস্ট করো');
+      } else if (cc.id === 'CC-4b.4') {
+        showPhoneToast('উপরের ✕ বাটনে ট্যাপ করলেও পরের কোর্সের পেজ ওপেন হবে');
+      }
+
+      logEvent('corner_case_simulated', { id: cc.id, screen: cc.screen });
+    }
+
+    function resetCornerCase() {
+      state.activeCC = null;
+      state.simFlags = {};
+      state.formErrors = {};
+      if (!state.studentName) state.studentName = 'সামিয়া ইসলাম';
+      if (!state.studentSchool) state.studentSchool = 'ছুলিয়াপাড়া মাধ্যমিক বিদ্যালয়, রংপুর';
+      if (!state.rankInput || state.rankInput === '০') {
+        state.rankInput = toBnDigits(state.rankInt || 1);
+      }
+      updateCCBanner();
+      renderPhoneViewport();
+      renderRightSpecPanel();
+    }
+
+    function updateCCBanner() {
+      const banner = document.getElementById('activeCCBanner');
+      const txt = document.getElementById('activeCCText');
+      if (!banner || !txt) return;
+      if (state.activeCC) {
+        txt.textContent = `${state.activeCC.id} · ${state.activeCC.title}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderRightSpecPanel() {
+      const container = document.getElementById('rightSpecColumn');
+      if (!container) return;
+
+      const spec = SCREEN_SPECS[state.currentScreen] || SCREEN_SPECS.S1;
+      const badgeStyles = {
+        indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        pink: 'bg-pink-50 text-pink-700 border-pink-200',
+        amber: 'bg-amber-50 text-amber-800 border-amber-200',
+        emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      };
+      const bCls = badgeStyles[spec.badgeColor] || badgeStyles.indigo;
+
+      // Match exact screen corner cases first, or group cases if related
+      const exactCases = CORNER_CASES.filter(c => c.screen === state.currentScreen);
+      const groupKey = state.currentScreen.startsWith('S4') ? 'S4'
+        : state.currentScreen.startsWith('S5') ? 'S5'
+        : state.currentScreen.startsWith('S6') ? 'S6'
+        : state.currentScreen.startsWith('S1') ? 'S1'
+        : state.currentScreen;
+      const siblingCases = CORNER_CASES.filter(c => c.group === groupKey && c.screen !== state.currentScreen);
+      const displayCases = exactCases.concat(siblingCases);
+
+      container.innerHTML = `
+        <!-- Active Screen Spec Header Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white font-mono text-xs font-extrabold">${spec.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border ${bCls}">${spec.badge}</span>
+              </div>
+              <h2 class="text-base font-extrabold text-slate-900 mt-1.5">${spec.title}</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-extrabold text-slate-700 uppercase text-[10px] tracking-wider block">Entry Condition</span>
+              <span class="text-slate-600 mt-0.5 block leading-relaxed">${spec.entry}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-extrabold text-slate-700 uppercase text-[10px] tracking-wider block">Exit &amp; Routing</span>
+              <span class="text-slate-600 mt-0.5 block leading-relaxed bn">${spec.exit}</span>
+            </div>
+          </div>
+
+          <!-- Compact Rules Table -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-xs border-collapse">
+              <tbody class="divide-y divide-slate-100">
+                ${spec.kv.map(([k, v]) => `
+                  <tr>
+                    <td class="py-2 px-3 bg-slate-50/70 font-bold text-slate-700 w-1/3 align-top">${k}</td>
+                    <td class="py-2 px-3 text-slate-600 bn">${v}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Synchronized Corner Cases List for Active Screen -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                Corner Cases for ${spec.id} (${displayCases.length})
+              </h3>
+              <p class="text-[11px] text-slate-400">Click any case to simulate live on the phone</p>
+            </div>
+            <button onclick="switchWorkspaceTab('matrix')" class="text-[11px] font-bold text-indigo-600 hover:underline">
+              All 32 →
+            </button>
+          </div>
+
+          <div class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
+            ${displayCases.map(cc => {
+              const isLive = state.activeCC && state.activeCC.id === cc.id;
+              return `
+                <div class="p-3 rounded-xl border transition ${
+                  isLive
+                    ? 'border-amber-400 bg-amber-50/70 shadow-sm'
+                    : 'border-slate-200 hover:border-indigo-300 bg-slate-50/40'
+                }">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-800 font-mono text-[10px] font-bold">${cc.id}</span>
+                      ${cc.screen !== state.currentScreen ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px] font-bold">${cc.screen}</span>` : ''}
+                      <span class="text-xs font-bold text-slate-900">${cc.title}</span>
+                    </div>
+                  </div>
+                  <p class="text-[11.5px] text-slate-600 mt-1.5 leading-relaxed bn">${cc.rule}</p>
+                  <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] text-slate-500 truncate">${cc.backend}</span>
+                    <button onclick="activateCornerCase('${cc.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                      isLive
+                        ? 'bg-amber-500 text-white'
+                        : 'bg-indigo-50 hover:bg-[#2E3B9E] text-indigo-700 hover:text-white'
+                    }">
+                      ${isLive ? '● Active' : '⚡ Preview on Phone'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------------------------------------------------------------
+       12. WORKSPACE TABS SWITCHER
+    --------------------------------------------------------------------- */
+    function switchWorkspaceTab(tabId) {
+      state.activeWorkspaceTab = tabId;
+      document.querySelectorAll('.ws-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== 'tab-' + tabId);
+      });
+      document.querySelectorAll('#workspaceTabs .ws-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'ws-tab active shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#2E3B9E] text-[#16205F] bg-indigo-50/60 rounded-t-lg transition'
+          : 'ws-tab shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-t-lg transition';
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       13. TAB 2: PAN / ZOOM FLOW BOARD (ALL 5 SITUATIONS)
+    --------------------------------------------------------------------- */
+    const BOARD_TILES = {
+      S1:  { id: 'S1',  tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Home Invite Card', bn: 'চলো তোমার রেজাল্ট সেলিব্রেট করি!', sub: 'CTA: রেজাল্ট শেয়ার করো / পরে করবো', accent: 'border-indigo-200' },
+      S1w: { id: 'S1',  tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Home Waiting Banner', bn: 'তোমার ফলাফলের অপেক্ষায় আছি', sub: '📅 ১৭ ডিসেম্বর, ২০২৬ ✎', accent: 'border-indigo-200', cc: 'CC-1.2' },
+      S1c: { id: 'S1',  tag: 'FIGMA',   tagCls: 'bg-emerald-100 text-emerald-700', title: 'Home Cert Ready Banner', bn: 'সার্টিফিকেট দেখো এখনই!', sub: 'ডাউনলোড / শেয়ার + পরের কোর্স চিপ', accent: 'border-emerald-200', cc: 'CC-1.3' },
+      S1b: { id: 'S1b', tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Intro Splash (1.4s)', bn: 'তোমার সাফল্য উদযাপনের সময়!', sub: 'Auto-advances or এড়িয়ে যাও →', accent: 'border-indigo-200' },
+      S2:  { id: 'S2',  tag: 'UPDATED', tagCls: 'bg-pink-100 text-pink-700',     title: 'Smart Conditional Form', bn: 'সার্টিফিকেটের জন্য তথ্য দাও', sub: 'Missing (Name/Class/School/Gender) + Rank *', accent: 'border-pink-300' },
+      S3:  { id: 'S3',  tag: 'UPDATED', tagCls: 'bg-amber-100 text-amber-800',   title: 'Result Celebration', bn: 'অভিনন্দন! 🎉 — সবার জন্য', sub: 'Personalised · Confetti · Any rank', accent: 'border-amber-300' },
+      S4a: { id: 'S4a', tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Making Certificate', bn: 'তোমার সার্টিফিকেট তৈরি হচ্ছে...', sub: 'Async generator or হোমে ফিরে যাও', accent: 'border-indigo-200' },
+      S4b: { id: 'S4b', tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Official Certificate', bn: 'কৃতি শিক্ষার্থী ২০২৬ 🏅', sub: 'Photo/Avatar · শেয়ার & ডাউনলোড', accent: 'border-indigo-200' },
+      S5a: { id: 'S5a', tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Result Date Picker', bn: 'তুমি কবে রেজাল্ট পাবে?', sub: 'Future calendar date >= Today', accent: 'border-indigo-200' },
+      S5b: { id: 'S5b', tag: 'FIGMA',   tagCls: 'bg-indigo-100 text-indigo-700', title: 'Reminder Confirmation', bn: 'তোমার ফলাফলের অপেক্ষায় আছি', sub: 'Push scheduled on chosen date', accent: 'border-indigo-200' },
+      S6:  { id: 'S6',  tag: 'NEW UX',  tagCls: 'bg-emerald-100 text-emerald-800', title: 'Next-Course Offer', bn: 'ক্লাস ৯ পেরিয়ে এবার ক্লাস ১০ 🚀', sub: '1 Mapped Hero Course + Lesson Proof', accent: 'border-emerald-300' },
+      S6u: { id: 'S6',  tag: 'GUARD',   tagCls: 'bg-amber-100 text-amber-800',   title: 'Unmapped Class Guard', bn: 'কোর্স না থাকলে অটো-স্কিপ → হোম', sub: 'Zero broken/empty course screen', accent: 'border-amber-300', cc: 'CC-6.2' },
+      S6b: { id: 'S6b', tag: 'NATIVE',  tagCls: 'bg-slate-200 text-slate-700',   title: 'Course Details → Pay', bn: 'কোর্স ডিটেইলস (bKash/Nagad)', sub: 'Reuses native checkout + attribution', accent: 'border-slate-300' },
+      S7:  { id: 'S7',  tag: 'NEW UX',  tagCls: 'bg-emerald-100 text-emerald-800', title: 'Already Enrolled', bn: 'আগামী বছর একসাথেই পড়বো! 💙', sub: 'কোর্সে যাও + সার্টিফিকেট শেয়ার করো', accent: 'border-emerald-300' }
+    };
+
+    const BOARD_LANES = [
+      { key: 'regular',  title: '1. Regular Rank (4+)',     sub: 'Skips topper screen → Cert → Next Course', badge: '7 SCREENS', preset: 'regular',  nodes: ['S1','S1b','S2','S4a','S4b','S6','S6b'] },
+      { key: 'topper',   title: '2. Topper (Rank 1, 2, 3)', sub: 'Trophy + Confetti celebration → Cert → Next Course', badge: '8 SCREENS', preset: 'topper', nodes: ['S1','S1b','S2','S3','S4a','S4b','S6','S6b'] },
+      { key: 'enrolled', title: '3. Already Enrolled',      sub: 'Owns mapped next course → Retention & Share', badge: '5 SCREENS', preset: 'enrolled', nodes: ['S1','S2','S3','S4b','S7'] },
+      { key: 'later',    title: '4. পরে করবো / Not Out Yet', sub: 'Sets result date → Waiting banner → Push reminder', badge: '4 SCREENS', preset: 'later',    nodes: ['S1','S5a','S5b','S1w'] },
+      { key: 'edge',     title: '5. Async & Edge Paths',    sub: 'Early exit to Home banner & Unmapped skip guard', badge: '4 STATES',  preset: 'regular',  nodes: ['S4a','S1c','S4b','S6u'] }
+    ];
+
+    let boardFilter = 'all';
+    let bz = 0.85, bx = 0, by = 0;
+
+    function renderBoard() {
+      const stage = document.getElementById('boardStage');
+      if (!stage) return;
+      const lanes = boardFilter === 'all' ? BOARD_LANES : BOARD_LANES.filter(l => l.key === boardFilter);
+
+      stage.innerHTML = lanes.map(lane => `
+        <div class="flex items-center gap-3 w-max">
+          <!-- Lane Header Card -->
+          <div class="w-52 shrink-0 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-extrabold text-[10px] tracking-wider">${lane.badge}</span>
+            <div class="text-sm font-extrabold text-slate-900 mt-1.5 bn">${lane.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${lane.sub}</div>
+          </div>
+
+          <!-- Screen Tiles in Lane -->
+          ${lane.nodes.map((nodeKey, idx) => {
+            const t = BOARD_TILES[nodeKey];
+            const arrow = idx < lane.nodes.length - 1 ? `<div class="text-slate-300 font-extrabold text-lg select-none">→</div>` : '';
+            return `
+              <div onclick="launchFromBoardTile('${lane.preset}', '${t.id}', '${t.cc || ''}')"
+                class="cursor-pointer group w-48 shrink-0 bg-white rounded-2xl border-2 ${t.accent} hover:border-[#2E3B9E] p-3.5 shadow-sm hover:shadow-md transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-xs font-extrabold text-slate-900">${t.id}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold ${t.tagCls}">${t.tag}</span>
+                </div>
+                <div class="h-24 rounded-xl bg-slate-50 border border-slate-100 p-2.5 flex flex-col justify-between">
+                  <div class="text-xs font-extrabold text-slate-800 bn leading-snug line-clamp-2">${t.bn}</div>
+                  <div class="text-[10px] text-slate-500 bn line-clamp-2">${t.sub}</div>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700 truncate">${t.title}</span>
+                  <span class="text-[10px] font-extrabold text-[#2E3B9E] opacity-0 group-hover:opacity-100 transition">Open →</span>
+                </div>
+              </div>
+              ${arrow}
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function launchFromBoardTile(presetKey, screenId, ccId) {
+      switchWorkspaceTab('prototype');
+      if (ccId) {
+        activateCornerCase(ccId);
+      } else {
+        applyPreset(presetKey);
+        goToScreen(screenId);
+      }
+    }
+
+    function filterBoardLane(laneKey) {
+      boardFilter = laneKey;
+      document.querySelectorAll('#boardLaneFilters .lane-btn').forEach(b => {
+        const on = b.dataset.lane === laneKey;
+        b.className = on
+          ? 'lane-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#16205F] text-white'
+          : 'lane-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-400';
+      });
+      renderBoard();
+      resetBoardTransform();
+    }
+
+    function applyBoardTransform() {
+      const stage = document.getElementById('boardStage');
+      const lbl = document.getElementById('zoomPctLabel');
+      if (stage) stage.style.transform = `translate(${bx}px, ${by}px) scale(${bz})`;
+      if (lbl) lbl.textContent = Math.round(bz * 100) + '%';
+    }
+
+    function zoomBoard(factor) {
+      bz = Math.min(1.6, Math.max(0.4, bz * factor));
+      applyBoardTransform();
+    }
+
+    function resetBoardTransform() {
+      bz = 0.85; bx = 0; by = 0;
+      applyBoardTransform();
+    }
+
+    function initBoardPanZoom() {
+      const vp = document.getElementById('boardViewport');
+      if (!vp) return;
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+      vp.addEventListener('pointerdown', e => {
+        if (e.target.closest('[onclick]')) return;
+        dragging = true;
+        vp.classList.add('dragging');
+        sx = e.clientX; sy = e.clientY; ox = bx; oy = by;
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        bx = ox + (e.clientX - sx);
+        by = oy + (e.clientY - sy);
+        applyBoardTransform();
+      });
+      vp.addEventListener('pointerup', () => { dragging = false; vp.classList.remove('dragging'); });
+      vp.addEventListener('pointercancel', () => { dragging = false; vp.classList.remove('dragging'); });
+      vp.addEventListener('wheel', e => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          zoomBoard(e.deltaY < 0 ? 1.1 : 0.9);
+        }
+      }, { passive: false });
+    }
+
+    /* ---------------------------------------------------------------------
+       14. TAB 3: CORNER CASES MASTER MATRIX (ALL 32 CASES)
+    --------------------------------------------------------------------- */
+    let matrixFilter = 'ALL';
+
+    function setMatrixFilter(mf) {
+      matrixFilter = mf;
+      document.querySelectorAll('#matrixScreenPills .mf-pill').forEach(btn => {
+        const active = btn.dataset.mf === mf;
+        btn.className = active
+          ? 'mf-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-[#16205F] text-white'
+          : 'mf-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderMatrixTable();
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById('matrixTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('ccSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = CORNER_CASES.filter(cc => {
+        const matchGroup = matrixFilter === 'ALL' || cc.group === matrixFilter;
+        const matchText = !q ||
+          cc.id.toLowerCase().includes(q) ||
+          cc.screen.toLowerCase().includes(q) ||
+          cc.title.toLowerCase().includes(q) ||
+          cc.rule.toLowerCase().includes(q) ||
+          cc.backend.toLowerCase().includes(q);
+        return matchGroup && matchText;
+      });
+
+      tbody.innerHTML = filtered.map(cc => `
+        <tr class="hover:bg-indigo-50/40 transition">
+          <td class="py-3 px-3.5 font-mono font-bold text-slate-900 whitespace-nowrap">${cc.id}</td>
+          <td class="py-3 px-3.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-mono font-bold text-[11px]">${cc.screen}</span>
+          </td>
+          <td class="py-3 px-3.5 font-bold text-slate-900">${cc.title}</td>
+          <td class="py-3 px-3.5 text-slate-600 bn leading-relaxed">${cc.rule}</td>
+          <td class="py-3 px-3.5 font-mono text-[11px] text-slate-500">${cc.backend}</td>
+          <td class="py-3 px-3.5 text-right whitespace-nowrap">
+            <button onclick="activateCornerCase('${cc.id}')" class="px-3 py-1.5 rounded-xl bg-[#2E3B9E] hover:bg-[#16205F] text-white font-bold text-[11px] transition shadow-sm">
+              Test Live →
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* ---------------------------------------------------------------------
+       15. TAB 4: COURSE MAPPING & CMS ANIMATED LESSONS TABLES
+    --------------------------------------------------------------------- */
+    function renderMappingAndCmsTables() {
+      const mapBody = document.getElementById('courseMappingTableBody');
+      if (mapBody) {
+        mapBody.innerHTML = SEGMENTS.map(seg => `
+          <tr class="hover:bg-indigo-50/40 transition">
+            <td class="py-2.5 px-3 font-bold text-slate-900">${seg.label}</td>
+            <td class="py-2.5 px-3 font-bold text-[#16205F] bn">${seg.nextCourseBn}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap bn">
+              <span class="font-extrabold text-slate-900">${seg.price}</span>
+              <span class="text-slate-400 line-through ml-1">${seg.oldPrice}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <button onclick="previewSegmentInS6('${seg.key}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-[#2E3B9E] text-indigo-700 hover:text-white font-bold text-[11px] transition">
+                Preview in S6 →
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const cmsBody = document.getElementById('cmsLessonsTableBody');
+      if (cmsBody) {
+        const rowsHtml = CMS_LESSONS.map(r => {
+          const pct = Math.round((r.free / r.total) * 100);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2 px-3 font-semibold text-slate-800">${r.cls}</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">${r.free.toLocaleString()}</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">${r.total.toLocaleString()}</td>
+              <td class="py-2 px-3">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-[#2E3B9E] to-[#E2008D] rounded-full" style="width:${pct}%"></div>
+                  </div>
+                  <span class="font-mono text-[10px] text-slate-500 w-8 text-right">${pct}%</span>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        const totalFooter = `
+          <tr class="bg-slate-50 font-extrabold border-t-2 border-slate-200">
+            <td class="py-2.5 px-3 text-slate-900">Total (BD Curriculum)</td>
+            <td class="py-2.5 px-3 text-right font-mono text-indigo-700">12,885</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-900">19,089</td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-emerald-700 text-right">67.5% Free</td>
+          </tr>
+        `;
+        cmsBody.innerHTML = rowsHtml + totalFooter;
+      }
+    }
+
+    function previewSegmentInS6(segKey) {
+      state.segmentKey = segKey;
+      state.enrolled = false;
+      state.activeCC = null;
+      state.simFlags = {};
+      updateCCBanner();
+      syncSimulatorControls();
+      switchWorkspaceTab('prototype');
+      goToScreen('S6');
+    }
+
+    /* ---------------------------------------------------------------------
+       16. INITIALIZE APPLICATION ON LOAD
+    --------------------------------------------------------------------- */
+    function initApp() {
+      // Populate Class & Stream Select Dropdown
+      const sel = document.getElementById('segmentSelect');
+      if (sel) {
+        sel.innerHTML = SEGMENTS.map(s => `<option value="${s.key}">${s.label} → ${s.nextCourseBn}</option>`).join('');
+        sel.value = state.segmentKey;
+      }
+
+      // Bind top workspace navigation tabs
+      document.querySelectorAll('#workspaceTabs .ws-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchWorkspaceTab(btn.dataset.tab));
+      });
+
+      // Render secondary tabs & initialize board pan/zoom
+      renderBoard();
+      applyBoardTransform();
+      initBoardPanZoom();
+      renderMatrixTable();
+      renderMappingAndCmsTables();
+
+      // Launch default Topper preset on Tab 1
+      applyPreset('topper');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
